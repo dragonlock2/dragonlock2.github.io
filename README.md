@@ -5,18 +5,25 @@
 blog + resume
 
 ```
-brew install hugo webp
+brew install hugo webp dart-sass
 hugo server
 
 # prepare pic
 cwebp <image>.<ext> -o <image>.webp
 ```
 
-TODO choose theme, add raw files no submodule
-    https://github.com/adityatelange/hugo-PaperMod/
-    https://github.com/g1eny0ung/hugo-theme-dream
-TODO add google analytics
-TODO add utterances
+TODO add search bar first
+TODO fix images and author img
+TODO shrink fonts overall
+
+TODO google analytics
+TODO paginate at 12 or whatever feels good
+TODO utterances comments
+TODO about, resume, todo pages
+TODO 404 page
+TODO full tags page?
+TODO favicon
+
 TODO github actions
 TODO move posts
 TODO move resume to typst

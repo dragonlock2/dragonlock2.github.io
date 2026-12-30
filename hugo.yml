@@ -2,6 +2,48 @@
 title: Matthew Tran's Blog!
 baseURL: https://matthewtran.dev
 locale: en-us
-theme: PaperMod
+theme: Stack
+frontmatter:
+  date:
+    - :filename
+permalinks:
+  page:
+    posts: /:year/:month/:slug/ # slug is filename not post title
 
 # theme settings
+menu:
+  main:
+    - name: About
+      url: /about/
+    - name: Resume
+      url: /resume/
+    - name: TODO
+      url: /todo/
+  social:
+    - identifier: github
+      weight: 10
+      url: https://github.com/dragonlock2
+      params:
+        icon: brand-github
+        newTab: true
+    - identifier: linkedin
+      weight: 20
+      url: https://www.linkedin.com/in/matthewlamtran/
+      params:
+        icon: brand-linkedin
+        newTab: true
+    - identifier: email
+      weight: 30
+      url: mailto:matthewlamtran@berkeley.edu
+      params:
+        icon: mail
+Params:
+  favicon: /img/favicon.png
+  mainSections: [posts]
+  sidebar:
+    avatar: /img/bio.webp
+    subtitle: Hi! I'm a human being who loves to learn new things and create cool projects.
+  dateFormat:
+    published: "January 02, 2006"
+  article:
+    readingTime: false
