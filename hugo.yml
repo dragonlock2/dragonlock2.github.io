@@ -7,36 +7,42 @@ frontmatter:
   date:
     - :filename
 permalinks:
-  page:
-    posts: /:year/:month/:slug/ # slug is filename not post title
+  page: /:slug/
+  posts: /:year/:month/:slug/ # slug is filename not post title
 
 # theme settings
 menu:
   main:
     - name: About
       url: /about/
+      weight: 10
     - name: Resume
       url: /resume/
+      weight: 20
     - name: TODO
       url: /todo/
+      weight: 30
+    - name: Search
+      url: /search/
+      weight: 40
   social:
     - identifier: github
-      weight: 10
       url: https://github.com/dragonlock2
       params:
         icon: brand-github
         newTab: true
+      weight: 10
     - identifier: linkedin
-      weight: 20
       url: https://www.linkedin.com/in/matthewlamtran/
       params:
         icon: brand-linkedin
         newTab: true
+      weight: 20
     - identifier: email
-      weight: 30
       url: mailto:matthewlamtran@berkeley.edu
       params:
         icon: mail
+      weight: 30
 Params:
   favicon: /img/favicon.png
   mainSections: [posts]
