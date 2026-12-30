@@ -5,13 +5,18 @@
 blog + resume
 
 ```
-gem install bundler jekyll
-bundle update --all
-bundle install
-bundle exec jekyll serve --incremental
+brew install hugo webp
+hugo server
+
+# prepare pic
+cwebp <image>.<ext> -o <image>.webp
 ```
 
-## prepare pic
-
-1. Crop and export as PNG.
-2. `cwebp <image>.png -o <image>.webp`
+TODO choose theme, add raw files no submodule
+    https://github.com/adityatelange/hugo-PaperMod/
+    https://github.com/g1eny0ung/hugo-theme-dream
+TODO add google analytics
+TODO add utterances
+TODO github actions
+TODO move posts
+TODO move resume to typst

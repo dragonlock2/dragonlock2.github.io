@@ -1,0 +1,7 @@
+# base settings
+title: Matthew Tran's Blog!
+baseURL: https://matthewtran.dev
+locale: en-us
+theme: PaperMod
+
+# theme settings
