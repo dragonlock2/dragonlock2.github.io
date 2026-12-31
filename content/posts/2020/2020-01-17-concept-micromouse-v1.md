@@ -1,31 +1,8 @@
 ---
 title: Concept Micromouse v1
-date: 2020-01-17
-categories: projects school
-excerpt: With a week of winter break left, I tried my hand at designing a concept Micromouse to inspire our next generation of Micromouses for the DeCal.
-header:
-  teaser: /assets/img/2020/mmv2_15.jpg
-
-gallery:
-  - image_path: /assets/img/2020/mmv2_3.jpg
-  - image_path: /assets/img/2020/mmv2_2.jpg
-  - image_path: /assets/img/2020/mmv2_1.jpg
-
-gallery2:
-  - image_path: /assets/img/2020/mmv2_4.jpg
-  - image_path: /assets/img/2020/mmv2_5.jpg
-  - image_path: /assets/img/2020/mmv2_6.jpg
-  - image_path: /assets/img/2020/mmv2_7.jpg
-  - image_path: /assets/img/2020/mmv2_8.jpg
-  - image_path: /assets/img/2020/mmv2_9.jpg
-
-gallery3:
-  - image_path: /assets/img/2020/mmv2_10.jpg
-  - image_path: /assets/img/2020/mmv2_11.jpg
-  - image_path: /assets/img/2020/mmv2_12.jpg
-  - image_path: /assets/img/2020/mmv2_13.jpg
-  - image_path: /assets/img/2020/mmv2_14.jpg
-  - image_path: /assets/img/2020/mmv2_15.jpg
+description: With a week of winter break left, I tried my hand at designing a concept Micromouse to inspire our next generation of Micromouses for the DeCal.
+image: /img/2020/mmv2_15.webp
+tags: [projects, school]
 ---
 
 After taking the Micromouse DeCal and helping teach it for a semester, I decided it was time to try my hand at designing a Micromouse myself. There were a few things about our current Micromouse that I thought could be improved and some design decisions that I didn’t really understand the rationale behind. I grabbed a bunch of parts that we use in our current Micromouse and gave myself a week of winter break to put something together.
@@ -58,7 +35,7 @@ Doing research into other Micromouses, I found that most of them tend to use som
 
 ### VL53L0X
 
-When I was writing [MMSim](https://matthewtran.dev/2019/12/mmsim/), I finally understood why our Micromouse had distance sensors that were angled. We can use them to detect walls further than the square we are currently in. I wanted to keep this functionality so I kept 3 VL53L0X sensors on my Micromouse like the original design. For mainly aesthetic reasons, I didn’t want to angle the sensors inward so instead I did some CAD drawings to find the optimal angle of 22° to place the left and right sensors. For fun, I decided to also plot the placement of our original sensor and to my surprise, it’s field of vision perfectly matched the center of the walls to the front right and left. That’s what I was going for when I chose the angle for my sensors.
+When I was writing [MMSim](../../../2019/12/mmsim/), I finally understood why our Micromouse had distance sensors that were angled. We can use them to detect walls further than the square we are currently in. I wanted to keep this functionality so I kept 3 VL53L0X sensors on my Micromouse like the original design. For mainly aesthetic reasons, I didn’t want to angle the sensors inward so instead I did some CAD drawings to find the optimal angle of 22° to place the left and right sensors. For fun, I decided to also plot the placement of our original sensor and to my surprise, it’s field of vision perfectly matched the center of the walls to the front right and left. That’s what I was going for when I chose the angle for my sensors.
 
 Doing some testing, I noted that these sensors were real nice. They are good for distances >1cm and still work on angled, even reflective, surfaces. They’re also pretty cheap and have many libraries already written for them. A great choice to keep in the Micromouse.
 
@@ -70,7 +47,7 @@ I originally wanted to also add the LSM9DS1 to my Micromouse since I had some sa
 
 Motors are the only effectors to worry about. Just something to get the robot from one position to another and quickly. These are actually the most expensive part of the whole thing, but I couldn’t find much info on any alternatives, so I stuck to the motor encoder combo units we use in our current design.
 
-As for the motor driver, there was nothing wrong with the DRV8833 so I stuck with it. The only issue is that the bare SMD component has a thermal pad underneath that must be soldered. To solder mine I used my [reflow oven](https://matthewtran.dev/2018/01/pcb-reflow-oven/) but I’m pretty sure I could use a large via to make one solderable without an oven.
+As for the motor driver, there was nothing wrong with the DRV8833 so I stuck with it. The only issue is that the bare SMD component has a thermal pad underneath that must be soldered. To solder mine I used my [reflow oven](../../../2018/01/pcb-reflow-oven/) but I’m pretty sure I could use a large via to make one solderable without an oven.
 
 ## Build Process
 
@@ -78,11 +55,18 @@ As for the motor driver, there was nothing wrong with the DRV8833 so I stuck wit
 
 With all the components chosen, I started by getting most of the software working. I initially tried to use STM32CubeIDE, but Mbed ended up being far easier to work with. Since there’s so many things to connect, I used STM32CubeMX to map out which pins I’d connect components to and ensure an easier PCB layout later. Something to note is that external interrupts are shared among pins with the same number, such as PA5 and PB5, so only one can be enabled at a time. Also, not all pins support native PWM functionality. After the pin mappings were chosen, I headed straight to KiCad.
 
-{% include gallery %}
+![](/img/2020/mmv2_3.webp)
+![](/img/2020/mmv2_2.webp)
+![](/img/2020/mmv2_1.webp)
 
 Aesthetically, I was going for a very symmetric look. Electrically, in testing I ran into issues with the VL53L0X failing after random amounts of time, which I at first attributed to noise. Thus I did my best to isolate the motor driver and reduce noise as much as possible. By placing the connector for the VL53L0X sensors directly on the PCB, I eliminated the need for much of the bulky wiring.
 
-{% include gallery id="gallery2" %}
+![](/img/2020/mmv2_4.webp)
+![](/img/2020/mmv2_5.webp)
+![](/img/2020/mmv2_6.webp)
+![](/img/2020/mmv2_7.webp)
+![](/img/2020/mmv2_8.webp)
+![](/img/2020/mmv2_9.webp)
 
 It took 3 tries, but I was finally able make the PCB. Due to its large size and double-sided nature, it is by far the most complex board I’ve made to date. The soldermask leaves a lot to be desired, but it works. As a one-off, this board is what I’d consider borderline between still making the PCB at home versus sending it off to a manufacturer.
 
@@ -98,7 +82,12 @@ A small issue I ran into was that the velocity readings from the encoder were ve
 
 With all the electronics done and tested, I put together a CAD model to mount the motors and everything. Not having a caliper certainly did not help, but I got a decent fit.
 
-{% include gallery id="gallery3" %}
+![](/img/2020/mmv2_10.webp)
+![](/img/2020/mmv2_11.webp)
+![](/img/2020/mmv2_12.webp)
+![](/img/2020/mmv2_13.webp)
+![](/img/2020/mmv2_14.webp)
+![](/img/2020/mmv2_15.webp)
 
 Overall, I really liked the design of my concept Micromouse and anticipate adopting a lot of its characteristics into our next generation of Micromouses when we get to it. There are quite a lot of things I’d like to change for the next revision. Here’s a somewhat exhaustive list:
 

@@ -1,13 +1,11 @@
 ---
 title: Setting Up the CAN Bus on STM32
-date: 2020-01-16
-categories: how-to
-excerpt: A little how-to on the basics of getting the CAN bus up and running on an STM32 microcontroller using Mbed or STM32CubeIDE.
-header:
-  teaser: /assets/img/2020/stm32can.jpg
+description: A little how-to on the basics of getting the CAN bus up and running on an STM32 microcontroller using Mbed or STM32CubeIDE.
+image: /img/2020/stm32can.webp
+tags: [how-to]
 ---
 
-<sub>Updated 2-1-2021</sub>
+**Updated 2-1-2021**
 
 The ubiquitous CAN bus is found in just about every car today and in more places than you’d expect. It’s extremely robust, reasonably fast, uses only two wires, and can connect many different nodes. After receiving samples of a TCAN332G CAN transceiver from TI, I decided to figure out how to use it.
 
@@ -25,13 +23,13 @@ Not every STM32 chip is supported in Mbed, but most of the popular ones are. Als
 
 To show just how simple Mbed is, let’s start by initializing CAN.
 
-{% highlight C++ %}
+```C++
 CAN can(PA_11, PA_12, 1000000); // RX, TX, baud rate
-{% endhighlight %}
+```
 
 Let’s send a CAN message.
 
-{% highlight C++ %}
+```C++
 char data[] = "Hello!"; // 6 chars
 
 // verbose way
@@ -43,11 +41,11 @@ can.write(msg);
 
 // one-liner way
 can.write(CANMessage(127, data, 8));
-{% endhighlight %}
+```
 
 Receiving messages in a polling fashion is just as easy, so I’ll leave that as an exercise for the reader. Let’s spice things up by doing it with interrupts instead. As of Mbed OS 6.5, the CAN implementation tries to acquire a lock before actually reading a message, but locks can’t be acquired in an interrupt context. As a result, the cleanest fix I found was to make a subclass of CAN that doesn’t acquire this lock and use that instead.
 
-{% highlight C++ %}
+```C++
 class IRQ_CAN : public CAN {
     using CAN::CAN;
 
@@ -57,11 +55,11 @@ class IRQ_CAN : public CAN {
             return ret;
         }
 };
-{% endhighlight %}
+```
 
 Now we can attach a function to be called every time we receive a CAN message.
 
-{% highlight C++ %}
+```C++
 void rxIrq() {
     CANMessage msg;
     can.read(msg);
@@ -69,7 +67,7 @@ void rxIrq() {
 }
 
 can.attach(rxIrq); // place this somewhere like main()
-{% endhighlight %}
+```
 
 Keep in mind this is an interrupt context, so if you don’t want the rest of your program to stop for too long while servicing it you should keep the computation to a minimum. Setting a flag and having a message queue is probably the simplest option. Offloading it to a Thread and EventQueue is another option. If you still want to keep everything in the interrupt, you can even use the NVIC to ensure other interrupts are prioritized.
 
@@ -91,7 +89,7 @@ If you’re using receive interrupts, make sure to also enable it under the “N
 
 After saving and generating the boilerplate code, we can initialize CAN. In order to receive messages, we need to setup a CAN filter which controls what messages are allowed through and to which FIFO they’re stored. The following code lets all messages through and puts them in FIFO 0. It also starts the CAN peripheral and attaches the receive interrupt to call `can_irq()`. Place this in `MX_CAN_Init()`. Note that hcan might be hcan0 if your chip has two CAN peripherals.
 
-{% highlight C %}
+```C
   /* USER CODE BEGIN CAN_Init 2 */
 
   CAN_FilterTypeDef sf;
@@ -119,11 +117,11 @@ After saving and generating the boilerplate code, we can initialize CAN. In orde
   }
 
   /* USER CODE END CAN_Init 2 */
-{% endhighlight %}
+```
 
 Now let’s transmit a message.
 
-{% highlight C %}
+```C
 uint32_t mb;
 CAN_TxHeaderTypeDef msg;
 uint8_t data[] = "Hello!";
@@ -137,18 +135,18 @@ msg.TransmitGlobalTime = DISABLE;
 if (HAL_CAN_AddTxMessage(&hcan, &msg, data, &mb) != HAL_OK) {
   Error_Handler();
 }
-{% endhighlight %}
+```
 
 Now we’ll write the message received callback, equivalent to rxIrq from above. I placed the following in “USER CODE BEGIN 4”.
 
-{% highlight C %}
+```C
 void can_irq(CAN_HandleTypeDef *pcan) {
   CAN_RxHeaderTypeDef msg;
   uint8_t data[8];
   HAL_CAN_GetRxMessage(pcan, CAN_RX_FIFO0, &msg, data);
   // do something
 }
-{% endhighlight %}
+```
 
 Explore the HAL CAN library if you want to learn about other settings and what not. Like Mbed Studio, we can build, program, and debug our code from within the IDE. It searches for an STLINK by default, but you can also setup a J-Link or even OpenOCD.
 
