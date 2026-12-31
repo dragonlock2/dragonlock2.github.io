@@ -17,7 +17,7 @@ First, I had to figure out what processor I wanted to use. Using a butane torch 
 
 ![](/img/2017/lightsaber-v4-fine-soldering.webp)
 
-Next, I picked the motion sensors. I didn’t have a spare accelerometer lying around, so I used some vibration sensors from Adafruit. The heavy sensor was good for clashes while the light one was good for swings. Of course, using an accelerometer and measuring the acceleration vector’s magnitude would have worked far better. Sadly, I didn’t realize this until years [later](../../../2019/07/wireless-accelerometer/).
+Next, I picked the motion sensors. I didn’t have a spare accelerometer lying around, so I used some vibration sensors from Adafruit. The heavy sensor was good for clashes while the light one was good for swings. Of course, using an accelerometer and measuring the acceleration vector’s magnitude would have worked far better. Sadly, I didn’t realize this until years [later](/2019/07/wireless-accelerometer/).
 
 For the microSD card holder, I repurposed an adapter by soldering wires to it. It worked really well and was relatively easy to bring into CAD. Of course, using an actual microSD holder that is soldered to the PCB would be more reliable and easier to use.
 

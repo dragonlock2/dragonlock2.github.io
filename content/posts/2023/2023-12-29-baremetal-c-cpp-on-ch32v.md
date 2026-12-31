@@ -1,10 +1,8 @@
 ---
 title: Baremetal C/C++ on CH32V (including FreeRTOS and TinyUSB)
-date: 2023-12-29
-categories: projects
-excerpt: Developing for CH32V using 100% open-source components, true to the essence of RISC-V.
-header:
-  teaser: /assets/img/2023/ch32v203.jpg
+description: Developing for CH32V using 100% open-source components, true to the essence of RISC-V.
+image: /img/2023/ch32v203.webp
+tags: [projects]
 ---
 
 <https://github.com/dragonlock2/miscboards/tree/main/wch>

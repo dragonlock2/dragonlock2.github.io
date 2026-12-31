@@ -19,7 +19,7 @@ The basic design involves using two PCBs to maintain the proper spacing between 
 ![](/img/2020/tagconn_5.webp)
 ![](/img/2020/tagconn_23.webp)
 
-After building my custom [ST-Link V2-1’s](../../../2020/10/custom-st-link-v2-1/), I decided to build a slimmer one. I’d also use an unbroken 1.0mm drill bit this time.
+After building my custom [ST-Link V2-1’s](/2020/10/custom-st-link-v2-1/), I decided to build a slimmer one. I’d also use an unbroken 1.0mm drill bit this time.
 
 ![](/img/2020/tagconn_17.webp)
 ![](/img/2020/tagconn_18.webp)

@@ -7,7 +7,7 @@ tags: [school]
 
 **Written 8-29-19**
 
-As the culmination of everything we learned during the school year, our final project for IB Design Tech was to build a cardboard chair. The design process was very similar to the [salad tongs](../../../2017/11/salad-tongs/), so I won’t go over it in too much detail. We took multiple measurements of every student in class to determine the 95th and 5th percentile bounds to create specifications for our chair. Using these measurements, we determined height and depth requirements to ensure our chair would have good ergonomics across most users.
+As the culmination of everything we learned during the school year, our final project for IB Design Tech was to build a cardboard chair. The design process was very similar to the [salad tongs](/2017/11/salad-tongs/), so I won’t go over it in too much detail. We took multiple measurements of every student in class to determine the 95th and 5th percentile bounds to create specifications for our chair. Using these measurements, we determined height and depth requirements to ensure our chair would have good ergonomics across most users.
 
 ## CAD
 

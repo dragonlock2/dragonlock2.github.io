@@ -85,7 +85,7 @@ get_scroller_position()
 
 ### 2D Surface
 
-For some reason I didn’t get any pictures from when I made a super rudimentary 2D Surface sensor from tape and copper wire, so I made another. The ATtiny817 doesn’t support it, so I used the ATmega328PB board I made for [Mission Possible](../../../2018/05/mission-possible-2018/) a few years back. I can say that it definitely doesn’t not work.
+For some reason I didn’t get any pictures from when I made a super rudimentary 2D Surface sensor from tape and copper wire, so I made another. The ATtiny817 doesn’t support it, so I used the ATmega328PB board I made for [Mission Possible](/2018/05/mission-possible-2018/) a few years back. I can say that it definitely doesn’t not work.
 
 ![](/img/2021/qtouch_13.webp)
 ![](/img/2021/qtouch_14.webp)

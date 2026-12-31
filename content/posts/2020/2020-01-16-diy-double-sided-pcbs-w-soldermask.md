@@ -21,7 +21,7 @@ Also, the less copper there is to remove, the faster the whole etching process i
 
 ## PCB Laminator
 
-The problem with the toner transfer method is that people tend to use a clothes iron to do it. That works very poorly and takes a lot of effort. The human factor is a huge source of inconsistency so I desired some way to do toner transfer with as little interference as possible from my end. To that end I built a PCB laminator, which I’ve made a [post](../../../2019/06/pcb-laminator/) about. With this tool I can simply put the board in and let it do all the work. Perfect results almost every time.
+The problem with the toner transfer method is that people tend to use a clothes iron to do it. That works very poorly and takes a lot of effort. The human factor is a huge source of inconsistency so I desired some way to do toner transfer with as little interference as possible from my end. To that end I built a PCB laminator, which I’ve made a [post](/2019/06/pcb-laminator/) about. With this tool I can simply put the board in and let it do all the work. Perfect results almost every time.
 
 In all honesty, your PCB laminator doesn’t need to be as complex as mine. Or it could be more complex. To each their own. In fact, some people have gotten this method to work without modifying the laminator at all.
 
@@ -83,7 +83,7 @@ It can get a bit annoying when solder flows all over your copper traces, so sold
 
 I like to drill holes after the soldermask because it’s annoying to clean out soldermask that flows into the holes. This is the most stressful part because of the human factor there’s much room for error. This is also the time to see how well aligned your vias are. There’s not much to say about drilling holes except make sure they’re aligned. You will end up breaking multiple drill bits so don’t worry too much.
 
-As for cutouts, I usually use a bandsaw to get the rough shape and then sandpaper the rest of the way. For really precise cuts like with my [Nunchuk remote](../../../2019/07/wireless-arduino-nunchuk/), I use a Dremel. One of these days I’ll incorporate my CNC mill back into this process to remove this human factor.
+As for cutouts, I usually use a bandsaw to get the rough shape and then sandpaper the rest of the way. For really precise cuts like with my [Nunchuk remote](/2019/07/wireless-arduino-nunchuk/), I use a Dremel. One of these days I’ll incorporate my CNC mill back into this process to remove this human factor.
 
 ![](/img/2020/pcb_5.webp)
 ![](/img/2020/pcb_8.webp)

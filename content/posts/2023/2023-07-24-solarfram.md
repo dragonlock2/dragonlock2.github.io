@@ -1,14 +1,12 @@
 ---
 title: solarFRAM
-date: 2023-07-24
-categories: projects
-excerpt: First time trying solar power, PIC, and FRAM.
-header:
-  teaser: /assets/img/2023/solarfram-2.jpg
+description: First time trying solar power, PIC, and FRAM.
+image: /img/2023/solarfram-2.webp
+tags: [projects]
 ---
 
-<https://github.com/dragonlock2/kicadboards/tree/main/tests/solarFRAM>
-<https://github.com/dragonlock2/miscboards/tree/main/pic/solarFRAM>
+<https://github.com/dragonlock2/kicadboards/tree/main/tests/solarFRAM>\
+<https://github.com/dragonlock2/miscboards/tree/main/microchip/pic/solarFRAM>
 
 Since I bought a solar panel, low-end PIC, and FRAM for fun a long time ago, I decided to make a board to combine them all. Essentially, this board uses solar power to turn on a PIC which tests FRAM endurance until the capacitor depletes. If the capacitor doesn't go out, this will probably outlast me.
 
@@ -16,6 +14,6 @@ To harness solar power, we simply pipe the output through a diode into a superca
 
 The software side was interesting as this was my first PIC project. Getting CMake set up was a pain and involved importing another repo since the process isn't simple. Definitely sticking to AVR in the future. I ended up bitbanging I2C (and UART for debugging at some point). I also downclocked everything to keep the power draw low.
 
-{% include figure image_path="/assets/img/2023/solarfram-1.jpg" %}
+![](/img/2023/solarfram-1.webp)
 
 Overall, I'm happy with the project. My conservative calculations were pretty off and it doesn't turn on as quickly or last as long as I'd hoped and only does so in sunlight or a bright flashlight, but it works! Perhaps I'll try another solar powered project in the future.

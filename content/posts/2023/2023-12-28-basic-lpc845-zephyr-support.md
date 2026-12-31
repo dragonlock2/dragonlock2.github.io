@@ -1,13 +1,11 @@
 ---
 title: Basic LPC845 Zephyr Support
-date: 2023-12-28
-categories: projects
-excerpt: While still lacking in many features, I've added just enough support to get the LPC845-BRK and my own LIN breakout working.
-header:
-  teaser: /assets/img/2023/lpc845_lin.jpg
+description: While still lacking in many features, I've added just enough support to get the LPC845-BRK and my own LIN breakout working.
+image: /img/2023/lpc845_lin.webp
+tags: [projects]
 ---
 
-<https://github.com/dragonlock2/zephyrboards>
+<https://github.com/dragonlock2/zephyrboards>\
 <https://github.com/dragonlock2/kicadboards/tree/main/breakouts/lpc845_lin>
 
 Although I now make more than enough money to buy almost any development board, I still like buying the cheapest ones and seeing what they can do. For around $6, the LPC845-BRK was an easy choice. It's got the standard set of peripherals, with the main standout being the switch matrix (SWM) which allows virtually any pin to map to any peripheral function. The LPC1549 also has this feature, but I'm not aware of any others. It seems like an expensive feature to add in silicon.
@@ -35,6 +33,6 @@ Doing all of the above can sound quite daunting. The first step is really just t
 
 ## lpc845_lin
 
-Since I had a couple of LPC845 samples laying around, I decided to build a board. I've always wanted another LIN board to use with JABI, so I designed a USB to 4x LIN converter. Since I didn't have any LIN transceivers, I tried designing my own. The first design is what I used with [attiny10_lin](https://matthewtran.dev/2022/12/attiny10-lin-node/) which uses a single FET level shifter. Since current sink capabilities are limited by the IO pin used, I did a second design which uses two BJTs for TX and one diode for RX. The layout was definitely easier due to the switch matrix, but probably not to the extent that justifies the additional cost.
+Since I had a couple of LPC845 samples laying around, I decided to build a board. I've always wanted another LIN board to use with JABI, so I designed a USB to 4x LIN converter. Since I didn't have any LIN transceivers, I tried designing my own. The first design is what I used with [attiny10_lin](/2022/12/attiny10-lin-node/) which uses a single FET level shifter. Since current sink capabilities are limited by the IO pin used, I did a second design which uses two BJTs for TX and one diode for RX. The layout was definitely easier due to the switch matrix, but probably not to the extent that justifies the additional cost.
 
 As expected, it mostly worked! I had to do a complete refactor of my LIN API since it required a ridiculous amount of memory for storing queued frames. The LIN transceivers both break the LIN specification since the slew rate is too steep and voltage levels defining high and low are far stricter than required. I also didn't have a CP2102N and only a CP2102, so couldn't test the LPC845 bootloader. Still, very happy with the outcome.

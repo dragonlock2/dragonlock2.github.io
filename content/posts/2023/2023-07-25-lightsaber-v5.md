@@ -1,19 +1,12 @@
 ---
 title: Lightsaber v5
-date: 2023-07-25
-categories: projects
-excerpt: With much more experience under my belt, I challenged myself both in size and processing power in the next version of my lightsaber.
-header:
-  teaser: /assets/img/2023/lightsaber-v5-1.jpg
-
-gallery:
-  - image_path: /assets/img/2023/lightsaber-v5-3.jpg
-  - image_path: /assets/img/2023/lightsaber-v5-4.jpg
-  - image_path: /assets/img/2023/lightsaber-v5-5.jpg
+description: With much more experience under my belt, I challenged myself both in size and processing power in the next version of my lightsaber.
+image: /img/2023/lightsaber-v5-1.webp
+tags: [projects]
 ---
 
-<https://github.com/dragonlock2/kicadboards/tree/main/projects/lightsaber>
-<https://github.com/dragonlock2/miscboards/tree/main/avr/lightsaber>
+<https://github.com/dragonlock2/kicadboards/tree/main/projects/lightsaber>\
+<https://github.com/dragonlock2/miscboards/tree/main/microchip/avr/lightsaber>
 
 This project has certainly been a long time coming with work actually starting over a year ago. I just finally found time to finish it. This is finally a design that is easily reproducible and also the first time I really understood all aspects of the design down to the fundamentals. As always, my additional challenge was to not buy any more parts than what I already had available.
 
@@ -23,7 +16,7 @@ As usual, the hardware design was relatively straightforward with some interesti
 
 The first mistake I made with the hardware design was not adding voltage dividers to the QSPI flash input. The ATtiny1616 runs at 4.2V while the QSPI flash runs at 3.3V which definitely exceeds its limit. My jank fix was to add pull-down resistors to the ATtiny1616's outputs so that a high voltage was around 3.6V instead. I'm still within the package current limit so I should be safe. The second mistake I made was not soft starting the WS2812B connection which has a surprisingly high inrush current. Increasing the series resistor to 1MΩ ended up working. I also made a mistake with the STSPIN250 pinout but thankfully that was fixable by cutting some traces and some soldering.
 
-{% include figure image_path="/assets/img/2023/lightsaber-v5-2.jpg" %}
+![](/img/2023/lightsaber-v5-2.webp)
 
 ## firmware
 
@@ -41,7 +34,9 @@ The final part was the internal chassis that held all of the electronics. I took
 
 Overall the project was a success!
 
-{% include gallery %}
+![](/img/2023/lightsaber-v5-3.webp)
+![](/img/2023/lightsaber-v5-4.webp)
+![](/img/2023/lightsaber-v5-5.webp)
 
-{% include video id="NGLt8ukFE4w" provider="youtube" %}
-{% include video id="5Cayb8j8YM4" provider="youtube" %}
+{{< youtube NGLt8ukFE4w >}}
+{{< youtube 5Cayb8j8YM4 >}}

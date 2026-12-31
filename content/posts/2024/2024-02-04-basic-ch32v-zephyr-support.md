@@ -14,13 +14,13 @@ While stocking up on CH32V chips, the recently released CH32X035 caught my eye. 
 
 Wanting to feel like I was saving money, I didn't buy an eval board and instead designed one myself. As always, the process was quite straightforward. WCH's documentation isn't the best so I followed the eval board's schematic and added the usual 5.1kΩ CC pulldowns and a button I correctly assumed would trigger the bootloader. While the oscillator isn't technically accurate enough for crystal-less USB, it works so I'm not complaining. Since I lacked parts at home that go above 48V, I ended up spec'ing everything for 30V. I also added voltage and current monitoring.
 
-I also tried a new discrete LIN transceiver design to replace the half-failures from [lpc845_lin](../../../kicadboards/breakouts/lpc845_lin.pdf). By using a voltage divider (with Zener clamp) instead of a diode-based level shifter, we can shift up the threshold for a low. It worked for vehicle length buses with multiple nodes, so I'd say this new design is a success. In case I wanted to apply external power, I added a bidirectional load switch using PMOS since this had to work up to 30V and I didn't have the right boost drivers.
+I also tried a new discrete LIN transceiver design to replace the half-failures from [lpc845_lin](/kicadboards/breakouts/lpc845_lin.pdf). By using a voltage divider (with Zener clamp) instead of a diode-based level shifter, we can shift up the threshold for a low. It worked for vehicle length buses with multiple nodes, so I'd say this new design is a success. In case I wanted to apply external power, I added a bidirectional load switch using PMOS since this had to work up to 30V and I didn't have the right boost drivers.
 
-Since computers with higher voltage USB PD output are quite rare, I also designed a [USB C splitter](../../../kicadboards/breakouts/usb_c_splitter.pdf). With it, we can talk USB PD to one port and normal USB to the other. I forgot that USB cables only have one CC wire, so it only works in one orientation. To make this work passively, it would need to be a USB C male to female instead.
+Since computers with higher voltage USB PD output are quite rare, I also designed a [USB C splitter](/kicadboards/breakouts/usb_c_splitter.pdf). With it, we can talk USB PD to one port and normal USB to the other. I forgot that USB cables only have one CC wire, so it only works in one orientation. To make this work passively, it would need to be a USB C male to female instead.
 
 ## Zephyr support
 
-The process for porting to Zephyr was more or less exactly the same as [Basic LPC845 Zephyr Support](../../../2023/12/basic-lpc845-zephyr-support/). The API design and CPU core across all CH32V parts is very similar if not exactly alike, so moving to say a CH32V203 or CH32V307 should be quite easy.
+The process for porting to Zephyr was more or less exactly the same as [Basic LPC845 Zephyr Support](/2023/12/basic-lpc845-zephyr-support/). The API design and CPU core across all CH32V parts is very similar if not exactly alike, so moving to say a CH32V203 or CH32V307 should be quite easy.
 
 ### RTOS
 
