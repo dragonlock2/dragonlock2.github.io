@@ -1,13 +1,11 @@
 ---
 title: 100BASE-T1 Converter
-date: 2022-12-11
-categories: projects
-excerpt: By connecting the RMII interfaces of two PHYs, this board bidirectionally converts between 100BASE-T1 and 100BASE-TX packets.
-header:
-  teaser: /assets/img/2022/dp83tc811r.jpg
+description: By connecting the RMII interfaces of two PHYs, this board bidirectionally converts between 100BASE-T1 and 100BASE-TX packets.
+image: /img/2022/dp83tc811r.webp
+tags: [projects]
 ---
 
-<https://github.com/dragonlock2/kicadboards/tree/main/breakouts/dp83tc811r>
+<https://github.com/dragonlock2/kicadboards/tree/main/breakouts/dp83tc811r>\
 <https://github.com/dragonlock2/miscboards/tree/main/psoc_creator/100BASE-T1.cydsn>
 
 One of the interesting Ethernet variants is 100BASE-T1 which is used in the automotive space and offers full-duplex communication over a single unshielded twisted pair. The compromise is a far shorter maximum length at 15m. Since I had some 100BASE-TX PHYs leftover and Digi-Key had some 100BASE-T1 ones in stock, I decided to build a converter between them.

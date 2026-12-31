@@ -1,13 +1,11 @@
 ---
 title: Zephyr LIN Driver
-date: 2022-12-10
-categories: projects
-excerpt: Inspired by the CAN API, I designed a LIN API for Zephyr along with one implementation built on top of the UART driver.
-header:
-  teaser: /assets/img/2022/zephyr_lin.jpg
+description: Inspired by the CAN API, I designed a LIN API for Zephyr along with one implementation built on top of the UART driver.
+image: /img/2022/zephyr_lin.webp
+tags: [projects]
 ---
 
-<https://github.com/dragonlock2/zephyrboards/blob/main/include/zephyrboards/drivers/lin.h>
+<https://github.com/dragonlock2/zephyrboards/blob/main/include/zephyrboards/drivers/lin.h>\
 <https://github.com/dragonlock2/zephyrboards/tree/main/drivers/lin>
 
 After hearing about it for so long, I finally had an opportunity to work with LIN while working in industry. Designed as a low-cost alternative to CAN, it’s actually quite simple. Virtually any microcontroller with a UART can become a LIN node when coupled with a LIN transceiver. Given this, I decided to add LIN support into Zephyr.

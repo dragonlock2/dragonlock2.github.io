@@ -1,10 +1,8 @@
 ---
 title: AVRISP MKII
-date: 2022-05-04
-categories: projects
-excerpt: I might be a couple years late to the party, but here's a tiny board powered by LUFA's AVRISP MKII project.'
-header:
-  teaser: /assets/img/2022/avrispmkii.jpg
+description: I might be a couple years late to the party, but here's a tiny board powered by LUFA's AVRISP MKII project.
+image: /img/2022/avrispmkii.webp
+tags: [projects]
 ---
 
 <https://github.com/dragonlock2/kicadboards/tree/main/projects/arvispmkii>

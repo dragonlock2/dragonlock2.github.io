@@ -1,15 +1,13 @@
 ---
 title: JABI (Just Another Bridge Interface)
-date: 2022-07-06
-categories: projects
-excerpt: Easily access any microcontroller's peripherals from anywhere! Supports all major operating systems and libraries are available for C++, Python, and gRPC.
-header:
-  teaser: /assets/img/2022/jabi.jpg
+description: Easily access any microcontroller's peripherals from anywhere! Supports all major operating systems and libraries are available for C++, Python, and gRPC.
+image: /img/2022/jabi.webp
+tags: [projects]
 ---
 
 <https://github.com/dragonlock2/JABI>
 
-After developing [stbridge](https://matthewtran.dev/2021/01/stbridge/) to bind STLINK-V3-BRIDGE to Python for easy usage, I was not satisfied. The hardware and firmware of the STLINK-V3 were both closed-source which meant I couldn’t fix any bugs I found. Even the library code was under ST’s weird license. Furthermore, my retrospectively poor decision to use Boost Python to create the bindings was absolute hell to get compiling and the reason I chose not to port it to Windows.
+After developing [stbridge](../../../2021/01/stbridge/) to bind STLINK-V3-BRIDGE to Python for easy usage, I was not satisfied. The hardware and firmware of the STLINK-V3 were both closed-source which meant I couldn’t fix any bugs I found. Even the library code was under ST’s weird license. Furthermore, my retrospectively poor decision to use Boost Python to create the bindings was absolute hell to get compiling and the reason I chose not to port it to Windows.
 
 The motivation for JABI came from wanting to build something like stbridge but fully open-source and far easier to build and use. While it wasn’t conceptually difficult, the sheer number of moving parts and things I had to learn meant the whole project took me over two weeks to complete. At the end of the day, I’m quite proud of what I built. It is easy to use and most of all maintainable.
 
