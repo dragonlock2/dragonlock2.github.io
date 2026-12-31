@@ -135,6 +135,10 @@
     font-size: 1.4rem;
     background-color: var(--card-background);
 
+    @include respond(xl) {
+        font-size: 1.6rem;
+    }
+
     box-shadow: var(--shadow-l1);
     display: none;
     margin: 0 calc(var(--container-padding) * -1);
@@ -148,11 +152,7 @@
     &,
     .menu-bottom-section ol {
         flex-direction: column;
-        gap: var(--spacing-2xl);
-
-        @include respond(xl) {
-            gap: var(--spacing-xl);
-        }
+        gap: var(--spacing-xl);
     }
 
     &.show {
