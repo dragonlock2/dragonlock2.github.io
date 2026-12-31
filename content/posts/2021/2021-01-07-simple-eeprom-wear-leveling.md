@@ -1,10 +1,8 @@
 ---
 title: Simple EEPROM Wear Leveling
-date: 2021-01-07
-categories: projects how-to
-excerpt: A one bit overhead wear leveling algorithm for storing fixed size data in EEPROM. Based on Danny Chouinard's work.
-header:
-  teaser: /assets/img/2021/wlprom.jpg
+description: A one bit overhead wear leveling algorithm for storing fixed size data in EEPROM. Based on Danny Chouinard's work.
+image: /img/2021/wlprom.webp
+tags: [projects, how-to]
 ---
 
 In order to deal with the limited write cycles on EEPROM, wear leveling algorithms are commonly used. Generally speaking, the most common use case is storing fixed size data like user settings. After some searching, I came across a really clever algorithm that uses only one extra bit on top of the stored data. It’s a solid read I’d recommend checking it out.
@@ -23,11 +21,11 @@ Every time we want to write data, we simply write to the location after the last
 
 To test out the algorithm, I wrote it in C++ on Mbed. It interacts with a separate EEPROM library that provides a simple random byte-level read/write interface. My implementation when writing doesn’t read in the last written data to set the correct sentinel bit but rather assumes the passed in data has the correct sentinel bit. This has a slight performance improvement at the cost of needing to be careful not to modify the sentinel bit and having to read it in the first time before writing.
 
-{% gist d97fd3b2cd98ce1b930640b9e46618cf %}
+<https://gist.github.com/d97fd3b2cd98ce1b930640b9e46618cf>
 
 The EEPROM I tested on is the [BRCF016GWZ](https://fscdn.rohm.com/en/products/databook/datasheet/ic/memory/eeprom/brcf016gwz-3-e.pdf). I pretty much just wanted to try soldering a CSP package. It can only write a certain number of bytes at a time, so I had to convert that interface to one that can write any number of bytes.
 
-{% gist c75fe401a6d6384656cea15f4d8a7f7a %}
+<https://gist.github.com/c75fe401a6d6384656cea15f4d8a7f7a>
 
 ## Extras
 
