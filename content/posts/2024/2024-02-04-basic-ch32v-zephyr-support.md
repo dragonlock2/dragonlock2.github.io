@@ -1,14 +1,12 @@
 ---
 title: Basic CH32V Zephyr Support
-date: 2024-2-4
-categories: projects
-excerpt: Added core support for the CH32X035 along with USB FS, USB PD, ADC, and UART drivers. Supporting other CH32V parts will be relatively straightforward.
-header:
-  teaser: /assets/img/2024/usb_pdmon_1.jpg
+description: Added core support for the CH32X035 along with USB FS, USB PD, ADC, and UART drivers. Supporting other CH32V parts will be relatively straightforward.
+image: /img/2024/usb_pdmon_1.webp
+tags: [projects]
 ---
 
-<https://github.com/dragonlock2/zephyrboards>
-<https://github.com/dragonlock2/kicadboards/tree/main/breakouts/usb_pdmon>
+[dragonlock2/zephyrboards](https://github.com/dragonlock2/zephyrboards)\
+[dragonlock2/kicadboards/breakouts/usb_pdmon](https://github.com/dragonlock2/kicadboards/tree/main/breakouts/usb_pdmon)
 
 While stocking up on CH32V chips, the recently released CH32X035 caught my eye. It had USB PD support which I've wanted to play with for quite a while. Since Zephyr recently added a USB PD stack, I figured this was the perfect time to port Zephyr to CH32V. I thought it would be fun to get the USB stack ported too. What followed was a journey riddled with hours of debugging and much despair, ending with a 100% successful project.
 
@@ -28,7 +26,7 @@ The process for porting to Zephyr was more or less exactly the same as [Basic LP
 
 Since the approach to CH32V's interrupt system isn't spec-compliant, I ended up making a new `wch_ch32` family for adding core SoC support. Specifically, it seems like WCH reused the ARM NVIC when creating the CH32V chips. Based on my knowledge of the CLIC, it doesn't seem like RISC-V properly supports interrupt preemption as ISRs are entered with interrupts disabled. The NVIC can do proper preemption, but the Zephyr RISC-V support is not yet well set up for this and I didn't want to maintain a branch. Either way, I ended up keeping things much simpler by using a single interrupt level.
 
-I encountered two major problems while working on RTOS support, the first being interrupts weren't triggering and the second being memory corruption on task switching. My long debugging sessions culminated in this [giant comment](https://github.com/dragonlock2/zephyrboards/blob/main/soc/riscv/wch_ch32/common/irq.c#L25) documenting my workarounds, which I'll summarize here. The normal RISC-V interrupt behavior is that interrupts are simply disabled upon entering an ISR and must be manually re-enabled. Zephyr uses this behavior for task switching, relying on the next thread to re-enable interrupts as needed by writing to `mstatus`. Unfortunately, CH32V also needs an `mret` to exit the interrupted state so I had to hack that in before task switching. Notably, this also re-enables interrupts unless one clears `MPIE` first upon calling the IRQ handler before jumping to Zephyr's handler. It's a real good thing I learned RISC-V assembly in school.
+I encountered two major problems while working on RTOS support, the first being interrupts weren't triggering and the second being memory corruption on task switching. My long debugging sessions culminated in this [giant comment](https://github.com/dragonlock2/zephyrboards/blob/main/soc/wch/ch32/common/irq.c#L16) documenting my workarounds, which I'll summarize here. The normal RISC-V interrupt behavior is that interrupts are simply disabled upon entering an ISR and must be manually re-enabled. Zephyr uses this behavior for task switching, relying on the next thread to re-enable interrupts as needed by writing to `mstatus`. Unfortunately, CH32V also needs an `mret` to exit the interrupted state so I had to hack that in before task switching. Notably, this also re-enables interrupts unless one clears `MPIE` first upon calling the IRQ handler before jumping to Zephyr's handler. It's a real good thing I learned RISC-V assembly in school.
 
 The resulting support is definitely hacky and might need updating with future Zephyr updates, but it's working great. For more proper support, I still need to factor out the timer, clock, interrupt, and pin control drivers, but I'll probably never get to those.
 
@@ -54,6 +52,6 @@ At a low level, USB PD is just a half-duplex protocol occurring over the one CC 
 
 Issues arose when I tried sending a "GetSourceCaps" to negotiate a new voltage/current level. I simply could not get it working, with the power source frequently cycling power and strange program hangs and hard faults. I thought debugging memory corruption was hard, but trying to debug with power cycles imminent was even harder. Even attaching a debugger would somehow cause a full reboot.
 
-Confident it wasn't an RTOS issue, I dug all the way down the stack and ended up writing [my own](https://github.com/dragonlock2/zephyrboards/blob/main/boards/riscv/usb_pdmon/board.c). USB PD power negotiation is actually quite simple. The source sends its capabilities ("caps"), the sink sends a request, and the source sends accept/reject and power supply ready as needed. To request a new power level, the sink sends a "GetSourceCaps" message to start the process over again. One may wonder how collisions are handled. In PD 2.x, there isn't a clear way. In PD 3.x, the CC DC voltage set by the source identifies who can transmit. I haven't dug into it, but that's probably the issue with Zephyr's stack because I got power cycles when not obeying the PD 3.x flow control rule. At the end of the day, everything worked!
+Confident it wasn't an RTOS issue, I dug all the way down the stack and ended up writing [my own](https://github.com/dragonlock2/zephyrboards/blob/main/boards/others/usb_pdmon/board.c). USB PD power negotiation is actually quite simple. The source sends its capabilities ("caps"), the sink sends a request, and the source sends accept/reject and power supply ready as needed. To request a new power level, the sink sends a "GetSourceCaps" message to start the process over again. One may wonder how collisions are handled. In PD 2.x, there isn't a clear way. In PD 3.x, the CC DC voltage set by the source identifies who can transmit. I haven't dug into it, but that's probably the issue with Zephyr's stack because I got power cycles when not obeying the PD 3.x flow control rule. At the end of the day, everything worked!
 
-{% include figure image_path="/assets/img/2024/usb_pdmon_2.jpg" %}
+![](/img/2024/usb_pdmon_2.webp)

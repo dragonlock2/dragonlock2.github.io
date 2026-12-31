@@ -1,6 +1,7 @@
 ---
 title: TODO
 description: A running list of things I'll to one day.
+comments: false
 ---
 
 Going into industry and college, I did not expect the sheer number of things that I wanted to try learning. Rather than tossing everything onto a poorly organized sticky note, I figured it's probably best to put it in a publicly visible less poorly organized page. Full disclosure, I still use a sticky note.

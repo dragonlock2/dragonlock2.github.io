@@ -12,7 +12,7 @@ permalinks:
 
 # theme settings
 menu:
-  main:
+  main: # left sidebar tabs
     - name: About
       url: /about/
       weight: 10
@@ -25,7 +25,7 @@ menu:
     - name: Search
       url: /search/
       weight: 40
-  social:
+  social: # left sidebar social links
     - identifier: github
       url: https://github.com/dragonlock2
       params:
@@ -45,11 +45,11 @@ menu:
       weight: 30
 params:
   favicon: /img/favicon.png
-  mainSections: [posts]
-  sidebar:
+  mainSections: [posts] # home page
+  sidebar: # left sidebar author
     avatar: /img/bio.webp
     subtitle: Hi! I'm a human being who loves to learn new things and create cool projects.
-  widgets:
+  widgets: # right sidebar stuff
     homepage:
       - type: search
       - type: tag-cloud
@@ -60,6 +60,13 @@ params:
     published: January 02, 2006
   article:
     readingTime: false
+  comments:
+    enable: true
+    provider: utterances
+    utterances:
+      repo: dragonlock2/dragonlock2.github.io
+      issueTerm: pathname
+      label: comment
 services:
   googleAnalytics:
     id: G-WH7WNE01V5

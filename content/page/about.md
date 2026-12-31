@@ -1,6 +1,7 @@
 ---
 title: About
 description: The obligatory "about me" page.
+comments: false
 ---
 
 Hi! I'm Matthew and I've been a maker for just about my entire life. I discovered my passion way back in elementary school and have been on a lifelong journey of learning ever since. That journey led me to getting an EECS degree at UC Berkeley where I learned a hell of a lot and realized just how much there's still left to learn. For now I'm working in industry, having lots of fun but also making sure not to overwork myself too much. I don't have quite as much time for personal projects anymore, but that's the price of trying to make a living.
