@@ -9,6 +9,9 @@ frontmatter:
 permalinks:
   page: /:slug/
   posts: /:year/:month/:slug/ # slug is filename not post title
+capitalizeListTitles: false
+pagination:
+  pagerSize: 12
 
 # theme settings
 menu:
