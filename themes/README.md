@@ -6,4 +6,6 @@ Themes are downloaded by cloning with `--depth=1` and deleting the `.git` folder
     - Added [brand-linkedin.svg](https://tabler.io/icons/icon/brand-linkedin)
     - Added [mail.svg](https://tabler.io/icons/icon/mail)
     - Modify `details.html` to disable showing `article-subtitle` in post
-    - Modify `article.scss` to remove border next to headings
+    - Modify `layout/article.scss` to remove border next to headings
+    - Modify `sidebar.scss` to tweak `site-logo`
+    - Modify `article.scss` and `layout/article.scss` to tweak post image

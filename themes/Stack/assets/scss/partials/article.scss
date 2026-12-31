@@ -18,8 +18,10 @@
 
         .article-image {
             img {
-                width: 100%;
-                height: var(--article-image-height);
+                height: 15vh;
+                max-width: 100%;
+                padding: var(--card-padding);
+                padding-bottom: 0;
                 object-fit: cover;
             }
         }
@@ -31,6 +33,7 @@
     flex-direction: column;
     justify-content: center;
     padding: var(--card-padding);
+    padding-top: calc(var(--card-padding) / 2);
     gap: var(--spacing-md);
 }
 

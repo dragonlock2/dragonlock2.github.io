@@ -12,8 +12,7 @@ hugo server
 cwebp <image>.<ext> -o <image>.webp
 ```
 
-TODO fix images and author img
-TODO shrink fonts overall
+TODO shrink fonts and gaps overall
 TODO center everything (post in middle and author on left?)
 
 TODO google analytics
@@ -21,7 +20,7 @@ TODO paginate at 12 or whatever feels good
 TODO utterances comments
 TODO resume page
 TODO 404 page
+TODO move posts
 
 TODO github actions
-TODO move posts
 TODO move resume to typst

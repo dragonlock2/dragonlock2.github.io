@@ -16,15 +16,17 @@
         .article-header {
             .article-image {
                 img {
-                    height: auto;
-                    width: 100%;
-                    max-height: 50vh;
+                    height: 15vh;
+                    max-width: 100%;
+                    padding: var(--card-padding);
+                    padding-bottom: 0;
                     object-fit: cover;
                 }
             }
 
             .article-details {
                 padding: var(--card-padding);
+                padding-top: calc(var(--card-padding) / 2);
                 padding-bottom: 0;
             }
         }
