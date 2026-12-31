@@ -4,7 +4,7 @@
 
 blog + resume
 
-```
+```bash
 brew install hugo webp dart-sass
 hugo server
 
@@ -12,8 +12,7 @@ hugo server
 cwebp <image>.<ext> -o <image>.webp
 ```
 
-TODO resume page
-TODO utterances comments
+TODO utterances comments, disable on pages
 TODO move posts
 TODO paginate at 12 or whatever feels good
 
