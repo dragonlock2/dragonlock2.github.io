@@ -1,13 +1,9 @@
 ---
 title: Hello World!
-date: 2019-08-16
-categories: other
-excerpt: Hello there! Obligatory first post.
-header:
-  teaser: /assets/img/2019/maui-valley-me.jpg
+description: Hello there! Obligatory first post.
+image: /img/2019/maui-valley-me.webp
+tags: [other]
 ---
-
-{% include figure image_path="/assets/img/2019/maui-valley-me.jpg" %}
 
 Hi! I’m Matthew Tran and I’ve been a maker for as long as I can remember. I’m currently an EECS major at UC Berkeley, pursuing my passion for all things electrical engineering and computer science. After years of tinkering and building things, I’ve finally decided to start a blog to document most of what I’ve done and perhaps be a stepping off point to inspire and help others. I’m endlessly fascinated by what I do and would love to share that with everyone.
 

@@ -1,10 +1,8 @@
 ---
 title: CS170 Final Project
-date: 2019-12-12
-categories: school
-excerpt: The thrilling final project for CS170 tasked us with finding the best algorithm for approximating the optimal solution for an NP-hard problem.
-header:
-  teaser: /assets/img/2019/170_graph.png
+description: The thrilling final project for CS170 tasked us with finding the best algorithm for approximating the optimal solution for an NP-hard problem.
+image: /img/2019/170_graph.webp
+tags: [school]
 ---
 
 As the finale to an amazing algorithms course, we had to tackle a problem called Drive the TA’s Home. It is setup as starting at a certain node in a graph with a certain number of TAs which all live in unique nodes on the graph. The goal is to find a cycle of nodes to travel through and a list of drop offs that minimizes energy cost. Dropping a TA off at a node makes them travel the shortest path to their home, with an energy cost of 1 per unit distance traveled. Driving along an edge has an energy cost of 2/3 per unit distance traveled. We weren’t looking for an exact algorithm but instead the best approximation we could.
@@ -21,7 +19,7 @@ In order to provide a baseline we could compare our other algorithms against, I 
 
 Improving performance of the algorithm was quite interesting. After optimizing the initial Python implementation as much as possible, I decided to convert it to C++. Based off some rough calculations, I reasoned that it would be barely possible to brute force the smallest size inputs we would be given, 50 nodes and 25 TAs. It took a lot of effort, a complete restart, and serious optimizations including bit manipulation and memory allocation, but I learned a lot and achieved a 100x speedup over the Python implementation. After using cProfile and Callgrind, I found that both my Python and C++ implementations probably couldn’t be improved much further, so I moved onto the rest of the project.
 
-{% include figure image_path="/assets/img/2019/170_callgrind.jpg" %}
+![](/img/2019/170_callgrind.webp)
 
 ### Sorted (sortedpython)
 

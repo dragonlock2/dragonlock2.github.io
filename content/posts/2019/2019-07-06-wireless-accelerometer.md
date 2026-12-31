@@ -1,29 +1,15 @@
 ---
 title: Wireless Accelerometer
-date: 2019-07-06
-categories: projects
-excerpt: Curiosity as to the identity of a mystery accelerometer taught me about logic analyzers, the ATtiny817, and low level communication with the nRF24l01+.
-header:
-  teaser: /assets/img/2019/attiny817-accelboard-quarter.jpg
-
-gallery:
-  - image_path: /assets/img/2019/I2C-Capture.jpg
-  - image_path: /assets/img/2019/I2C-Capture2.jpg
-
-gallery2:
-  - image_path: /assets/img/2019/mc3413-breadboard-side-view.jpg
-  - image_path: /assets/img/2019/mc3413-breadboard-top-view.jpg
-
-gallery3:
-  - image_path: /assets/img/2019/attiny817-accelboard-kicad-pcb.jpg
-  - image_path: /assets/img/2019/attiny817-accelboard-pcb.jpg
+description: Curiosity as to the identity of a mystery accelerometer taught me about logic analyzers, the ATtiny817, and low level communication with the nRF24l01+.
+image: /img/2019/attiny817-accelboard-quarter.webp
+tags: [projects]
 ---
 
-<sub>Written 8-19-19</sub>
+**Written 8-19-19**
 
 While taking apart and analyzing the circuit board of a Wii Nunchuk I got off eBay, I tried to figure out what chips they used. The main microcontroller was a glop-top so no luck there. There was also an I2C EEPROM chip which I did end up desoldering and figuring out how to use. However there was one chip that I just couldn’t figure out the part number of. The markings on it didn’t bring up any useful information, but I assumed it was an accelerometer because the Nunchuk has one.
 
-{% include figure image_path="/assets/img/2019/nunchuk-accelerometer.jpg" %}
+![](/img/2019/nunchuk-accelerometer.webp)
 
 ## Figuring Out The Mystery Chip
 
@@ -41,7 +27,7 @@ Knowing a bit or two about optimizing and speeding up code, I took a look at the
 
 Still, I was only able to read buses of up to maybe 300KHz. The next step was optimizing the code. I heard that the HAL library used to control the GPIO adds a lot of overhead, so I looked into that first. It turns out every HAL GPIO access call does a bunch of checks which weren’t necessary in my use case. After a bit of tinkering, I was able to replace all the HAL calls in the code with register calls. I basically just replaced one function, as shown below:
 
-{% highlight C %}
+```C
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
     uint8_t datum;
 
@@ -72,11 +58,12 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
     }
     //if (bufferPos == bufferStart) printf("ERROR! I2C buffer too small!\r\n"); // Buffer overflow! //never really happens
 }
-{% endhighlight %}
+```
 
 After that, I was able to read up to around 350KHz I2C buses reliably. The next thing I was going to try was clock stretching, but I found that the decent reliability at 400KHz was good enough for my goal of reverse engineering what commands to send.
 
-{% include gallery %}
+![](/img/2019/I2C-Capture.webp)
+![](/img/2019/I2C-Capture2.webp)
 
 ### Revealing Its Identity
 
@@ -92,7 +79,7 @@ Initially I was going to use a standard Atmega328P-AU for the microcontroller bu
 
 Well technically I’m using UART because it’s asynchronous. Atmel START provides USART_0_write() and USART_0_read() for UART communications, but I wanted to get that printf() functionality. Doing some research online, I found that I just needed to add a few lines of code to usart_basic.c. I also wanted to get scanf() working, so using some good old educational guessing I got that working too.
 
-{% highlight C %}
+```C
 //Add these lines below #if defined(__GNUC__)
 int USART_0_printCHAR(char character, FILE *stream) {
     USART_0_write(character);
@@ -108,13 +95,14 @@ FILE USART_0_stream = FDEV_SETUP_STREAM(USART_0_printCHAR, USART_0_receiveCHAR, 
 //Add these lines below #if defined(__GNUC__) in USART_0_init()
 stdout = &USART_0_stream;
 stdin = &USART_0_stream;
-{% endhighlight %}
+```
 
 ### Integrating I2C
 
 The next step was hooking up the MC3413 to the ATtiny817. I wanted to make sure I could use the MC3413 with a board of my own design, so I desoldered it using my reflow oven and soldered a bunch of tiny wires to the pins.
 
-{% include gallery id="gallery2" %}
+![](/img/2019/mc3413-breadboard-side-view.webp)
+![](/img/2019/mc3413-breadboard-top-view.webp)
 
 Despite how fragile the wiring looks, it actually works for testing.
 
@@ -122,28 +110,28 @@ Atmel START also provides the i2c_master.h and i2c_simple_master.h libraries for
 
 I2C generally uses the concept of addresses and registers when communicating. Writing to a register involves sending the device address (with a write bit), the desired register, and finally any data to write. Here’s the code I used to initialize the MC3413:
 
-{% highlight C %}
+```C
 I2C_0_write1ByteRegister(accel_addr, 0x08, 0x0A);
 I2C_0_write1ByteRegister(accel_addr, 0x20, 0x35);
 I2C_0_write1ByteRegister(accel_addr, 0x07, 0x01);
-{% endhighlight %}
+```
 
 Reading from registers is similar. First you’d send the device address (with a write bit) and then the desired register. Then you’d send the device address again (with a read bit this time) and then read in as much data as you need. Here’s the code I used to read the accelerometer data from the MC3413:
 
-{% highlight C %}
+```C
 I2C_0_readDataBlock(accel_addr, 0x0D, dat, 6);
-{% endhighlight %}
+```
 
 ### Synthesizing SPI and nRF24
 
 Like with I2C, Atmel START provides a really nice spi\_basic.h library. I chose to use polling mode instead of interrupt mode because I was still a beginner and didn’t need the added functionality of interrupt mode. It also provided an easy transition from the Arduino SPI library. Here’s the 4 methods to be aware of:
 
-{% highlight C %}
+```C
 uint8_t SPI_0_exchange_byte(uint8_t data);
 void SPI_0_exchange_block(void *block, uint8_t size);
 void SPI_0_write_block(void *block, uint8_t size);
 void SPI_0_read_block(void *block, uint8_t size);
-{% endhighlight %}
+```
 
 They’re pretty self explanatory. SPI is generally much simpler than I2C in how to use it. There’s a chip select (CS) pin for each slave. To communicate, just pull the CS pin low and then start sending/receiving data.
 
@@ -153,7 +141,7 @@ Finding a good nRF24 library for Atmel Studio 7 yielded no results, so I decided
 
 One really nice thing about the ATtiny817 is it has interrupt capability on all pins, and supports all interrupt types instead of just pin change like on the Atmega328P. After using Atmel START to setup the pin, I implemented the ISR routine. Every pin belongs to a certain register, so the corresponding interrupt vector gets triggered when the pin’s interrupt triggers.
 
-{% highlight C %}
+```C
 ISR(PORTB_PORT_vect) {
     PORTB.INTFLAGS |= 1 << 0; //clear interrupt flag
     uint8_t tx, fail, rx;
@@ -166,21 +154,22 @@ ISR(PORTB_PORT_vect) {
         PORTA.OUTSET = 1 << 7; //turn off green
     }
 }
-{% endhighlight %}
+```
 
 ## Putting It All Together
 
 With pretty much every component tested and working, it was time to make the PCB. I threw all the components into KiCad, where I did have to make my own schematic symbol for the MC3413. The VLGA-12 footprint it used was available though.
 
-{% include figure image_path="/assets/img/2019/attiny817-accelboard-schematic.jpg" %}
+![](/img/2019/attiny817-accelboard-schematic.webp)
 
 As usual the PCB manufacture was pretty easy, but soldering the MC3413 proved quite the pain with my lack of solder paste and the VLGA-12 package. After several reflows and lifted traces, I did get it pinned down. I did accidentally pull up the TX trace so couldn’t use UART. That did allow me to experiment with the UPDI debugging interface, so it worked out.
 
-{% include gallery id="gallery3" %}
+![](/img/2019/attiny817-accelboard-kicad-pcb.webp)
+![](/img/2019/attiny817-accelboard-pcb.webp)
 
 After putting the board together, I attached a LiPo I salvaged from my old Pebble Steel along with a TP4056 charger board and threw it all into a little 3D printed case. After some meticulous sanding to get all sides smooth and level, I was done.
 
-{% include figure image_path="/assets/img/2019/attiny817-accelboard-quarter.jpg" %}
+![](/img/2019/attiny817-accelboard-quarter.webp)
 
 ## Demonstration
 
@@ -188,10 +177,10 @@ One of the things I could never quite figure out, in part due to my relative ine
 
 With some basic knowledge of physics and accelerometers, it became pretty clear that a swing provided a low acceleration and a clash a high acceleration. Thus I just needed to combine the X, Y, and Z measurements into a measurement of the gravity vector and just look at that.
 
-{% include video id="7bsAQNb6qpI" provider="youtube" %}
+{{< youtube 7bsAQNb6qpI >}}
 
 As the theory would predict, there’s a pretty clear difference between swings and clashes. I basically facepalmed myself multiple times after this realization because of how much work I put into trying to figure out this simple fact a couple years ago.
 
-{% include figure image_path="/assets/img/2019/attiny817-accelboard-free-fall.jpg" %}
+![](/img/2019/attiny817-accelboard-free-fall.webp)
 
 Of course, no accelerometer demonstration would be complete without showing the weightlessness experienced in free fall.

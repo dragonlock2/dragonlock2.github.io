@@ -1,57 +1,11 @@
 ---
 title: PCB Laminator
-date: 2019-06-05
-categories: projects
-excerpt: After trying basically every other method in the book, I finally made a tool that allowed me to make PCBs at home easily, reliably, and precisely.
-header:
-  teaser: /assets/img/2019/pcb-lam-v1.5.jpg
-
-gallery:
-  - image_path: /assets/img/2019/pcb-hybrid-mill.jpg
-  - image_path: /assets/img/2019/pcb-hybrid-cutout.jpg
-  - image_path: /assets/img/2019/pcb-hybrid-etched.jpg
-
-gallery2:
-  - image_path: /assets/img/2019/pcb-lam-amazon.jpg
-  - image_path: /assets/img/2019/pcb-lam-amazon-teardown.jpg
-
-gallery3:
-  - image_path: /assets/img/2019/pcb-lam-v1-electronics.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1-oled.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1-thermistor.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1-overall.jpg
-
-gallery4:
-  - image_path: /assets/img/2019/pcb-lam-v1-test-1.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1-test-2.jpg
-
-gallery5:
-  - image_path: /assets/img/2019/pcb-lam-v1.5-cad-template.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1.5-motorcad.jpg
-
-gallery6:
-  - image_path: /assets/img/2019/pcb-lam-v1.5-kicad-schem.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1.5-kicad-model.jpg
-
-gallery7:
-  - image_path: /assets/img/2019/pcb-lam-v1.5-transfer.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1.5-etch.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1.5-after-etch.jpg
-
-gallery8:
-  - image_path: /assets/img/2019/pcb-lam-v1.5-pcb-assembled.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1.5-assembled-bottom.jpg
-
-gallery9:
-  - image_path: /assets/img/2019/pcb-lam-v1.5-cad.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1.5-half-assembled.jpg
-
-gallery10:
-  - image_path: /assets/img/2019/pcb-lam-v1.5-simulink.jpg
-  - image_path: /assets/img/2019/pcb-lam-v1.5-simulink-final.jpg
+description: After trying basically every other method in the book, I finally made a tool that allowed me to make PCBs at home easily, reliably, and precisely.
+image: /img/2019/pcb-lam-v1.5.webp
+tags: [projects]
 ---
 
-<sub>Written 8-22-19</sub>
+**Written 8-22-19**
 
 One of the things that I have never been able to get working reliably has always been homemade PCBs. Over the years I’ve tried basically every method in the book. For projects that need multiple copies of a board or are quite complicated and compact, sending it off to a manufacturer is both time and cost effective. However, generally speaking a single sided board with 7 mil trace and space is good enough for most prototyping needs. The fast turnaround time for a DIY PCB is also unbeatable. With my furthered exploration into all things surface mount, it became even more imperative to come up with a reliable method of PCB manufacture at home.
 
@@ -61,21 +15,23 @@ One of the things that I have never been able to get working reliably has always
 
 I started trying to make PCBs back in sophomore year of high school. Initially, I tried the ever so popular method of using a clothing iron to transfer toner to a copper clad board. I had far more failures than I had successes. It’s really difficult to get the perfect combination of temperature and even pressure. The issue was really the human component. Still, it was enough to get by until I had something better.
 
-{% include figure image_path="/assets/img/2019/pcb-tonertransfer.jpg" %}
+![](/img/2019/pcb-tonertransfer.webp)
 
 ### CNC Milling
 
 Coming into senior year I was working more with SMD components so I definitely needed a reliable way of making PCBs. Using the CNC router I recently built, I tried milling my own boards. It was actually pretty reliable for a time, but I kept on breaking end mills and every time I messed up a board it’d waste a lot of material. Even more, while FR2 boards were reliably millable, the traces don’t adhere very well and the board’s heat resistance is poor. FR4 is a much better choice for my purposes, but it’s much harder to reliably mill.
 
-{% include video id="SZC9APz4AzE" provider="youtube" %}
+{{< youtube SZC9APz4AzE >}}
 
-{% include figure image_path="/assets/img/2019/pcb-cncmill.jpg" %}
+![](/img/2019/pcb-cncmill.webp)
 
 ### Hybrid Mill and Etch
 
 I ended up developing my own hybrid mill and etch method to reliably make FR4 PCBs. It also allowed me to go from a 12 mil trace and space to 8 mil. The method involved covering the board in Sharpie and then milling away the Sharpie and some copper if I could. Afterwards I’d throw the board into the etchant to get rid of the rest of the copper. This method was really nice because I didn’t have to drill any holes myself or cut the board to size. It also solved the issue of breaking end mills because I would never go too deep. And if I was too shallow, the etchant would just remove the rest of the copper.
 
-{% include gallery %}
+![](/img/2019/pcb-hybrid-mill.webp)
+![](/img/2019/pcb-hybrid-cutout.webp)
+![](/img/2019/pcb-hybrid-etched.webp)
 
 Overall, it was tedious, but very reliable.
 
@@ -91,17 +47,22 @@ A couple weeks into winter break, I decided to give PCB making another go. I rea
 
 There’s pretty much no good how-to on making a PCB laminator, but the concept is pretty simple and widely applicable. The gist is to take a laminator and modify it to control its temperature and feed rate. Technically, people have gotten the method working without any modifications, but I liked having the fine adjustments. First, I had to choose a laminator and since I wanted one that was cheap and easy to find, I went with the [AmazonBasics laminator](https://www.amazon.com/AmazonBasics-PL9-US-Thermal-Laminator/dp/B00BUI5QWS/).
 
-{% include gallery id="gallery2" %}
+![](/img/2019/pcb-lam-amazon.webp)
+![](/img/2019/pcb-lam-amazon-teardown.webp)
 
 Taking it apart, I noted the relatively simple construction. Since I would be working with small boards, I’d have to either heavily modify the case or completely ditch it altogether to have closer access to the rollers. The heater would be pretty simple to turn on and off and the thermistor would be placed where the temperature controlled switches originally were. The one part that proved a challenge was getting fine control of the rollers using the existing AC motor.
 
 I immediately got to stripping the electronics to just the heater and motor. I tried to learn how to reverse and slow down the motor but got nowhere. As a workaround, I ended up just turning the motor on and off at set intervals to get the speed I wanted. With the control systems worked out, I immediately got to soldering the electronics together. Since I couldn’t yet make PCBs easily, I used all THT components.
 
-{% include gallery id="gallery3" %}
+![](/img/2019/pcb-lam-v1-electronics.webp)
+![](/img/2019/pcb-lam-v1-oled.webp)
+![](/img/2019/pcb-lam-v1-thermistor.webp)
+![](/img/2019/pcb-lam-v1-overall.webp)
 
 For controlling the AC components, I used [BTA16-600B](http://pdf.datasheetcatalog.com/datasheet/stmicroelectronics/7471.pdf) TRIACs with [MOC3021](http://www.farnell.com/datasheets/97984.pdf) optoisolators. There’s also a zero crossing detector so that I could turn things on at a zero crossing, reducing strain on the TRIACs. I used a little snubber circuit on the motor TRIAC to correct for the inductive load. To power the microcontroller, I used an off the shelf USB charger. Some potentiometers and an OLED display would serve as the user interface. The main safety concern was the loose wiring and exposed AC power lines, but considering this was just a prototype, it was fine for the time being. Also, I was pushing the JST-PH connectors to slightly above their limits. Funnily enough, I didn’t have any heat resistant tape at the time, so I jerry-rigged the thermistor mount.
 
-{% include gallery id="gallery4" %}
+![](/img/2019/pcb-lam-v1-test-1.webp)
+![](/img/2019/pcb-lam-v1-test-2.webp)
 
 Overall, this prototype did not work very well if at all. The main issue was motor control. It didn’t respond well to being turned on and off all the time and would often get stuck. Also, it appeared that having a constant rolling pressure worked better, but since I couldn’t reverse the motor I had to stand there constantly watching the machine. Even more, the user interface I designed ended up being really clunky. Well, it was nearing the end of winter break so I had to set the project aside for the summer.
 
@@ -109,7 +70,7 @@ Overall, this prototype did not work very well if at all. The main issue was mot
 
 Coming back in the summer I immediately got to work on revising my prototype. I started with attempting another transfer using the v1 hardware and I actually got a pretty decent result.
 
-{% include figure image_path="/assets/img/2019/pcb-lam-v1-test-3.jpg" %}
+![](/img/2019/pcb-lam-v1-test-3.webp)
 
 Seeing that the method was viable, I continued on with the project.
 
@@ -121,15 +82,16 @@ First, I had to solve the issue of motor control. I knew I had to ditch the AC m
 
 The first thing to do was mount the motor. In order to prevent the heat from the rollers from melting any of my 3D printed parts, I made sure that anything that interfaced with the rollers was heat resistant. The main point of concern was the gear that meshed with the gears that drove the rollers. Luckily, one of the included gears had an 8mm ID, which meant I could connect it to a ubiquitous 8mm steel shaft. I cut a keyway into both the gear and shaft to fit a metal key and maintain a tight fit.
 
-{% include figure image_path="/assets/img/2019/pcb-lam-v1.5-gear.jpg" %}
+![](/img/2019/pcb-lam-v1.5-gear.webp)
 
 With that done I had to bring everything into Fusion 360 to design a mount. A lot of the spacing and dimensions were hard to measure well so I took a picture with my caliper for a reference dimension and imported it. Cross referencing it with actual measurements, I was able to create an accurate model of the laminator.
 
-{% include gallery id="gallery5" %}
+![](/img/2019/pcb-lam-v1.5-cad-template.webp)
+![](/img/2019/pcb-lam-v1.5-motorcad.webp)
 
 I made an early decision to use a rail system to mount everything because I had some 1/4″ shafts lying around.
 
-{% include figure image_path="/assets/img/2019/pcb-lam-v1.5-structure.jpg" %}
+![](/img/2019/pcb-lam-v1.5-structure.webp)
 
 Surprisingly, even though I used PLA for all my parts, they were all far enough away from any heat source that I didn’t have to use a more heat resistant filament.
 
@@ -137,7 +99,7 @@ Surprisingly, even though I used PLA for all my parts, they were all far enough 
 
 In order to complete a closed loop system, I needed some way of getting feedback for the motor position. I had a bunch of magnets and a two Hall effect sensors left, so I decided to try my hand at making a magnetic quadrature encoder. The concept is pretty simple. Just have two sensors whose square wave outputs (or sine wave if you want to do some fancy interpolation) are offset by 90°. To do this I fit a ring of magnets around the bigger gear with alternating polarities to ensure a clean, perfectly spaced square wave at the output. To create the 90° offset, I made spaces to glue two Hall effect sensors in such a way so that when one sensor was completely in the middle of a magnet, the other was in between two others.
 
-{% include figure image_path="/assets/img/2019/pcb-lam-v1.5-magnetic-assemble.jpg" %}
+![](/img/2019/pcb-lam-v1.5-magnetic-assemble.webp)
 
 Although the resolution of the encoder would end up pretty low, it was very reliable, easy to assemble, and precise enough for the task at hand.
 
@@ -149,7 +111,8 @@ In order to instruct the motor to go to a certain position as quickly as possibl
 
 With motor control done and knowledge of heater control from v1, I threw all the electronics into KiCad. I picked the Atmega328P-AU as the microcontroller because it had all the features I needed while being easy to program. Funnily enough, I actually ended up using almost all of its pins.
 
-{% include gallery id="gallery6" %}
+![](/img/2019/pcb-lam-v1.5-kicad-schem.webp)
+![](/img/2019/pcb-lam-v1.5-kicad-model.webp)
 
 Most of the electronics are pretty much the same as v1, but in a nicer package.
 
@@ -157,21 +120,25 @@ Most of the electronics are pretty much the same as v1, but in a nicer package.
 
 Using the v1 hardware to control the temperature and a separate Arduino for the motor, I was able to get a functioning prototype of the final laminator. It was also the perfect opportunity to test the whole process.
 
-{% include figure image_path="/assets/img/2019/pcb-lam-v1.5-proto.jpg" %}
+![](/img/2019/pcb-lam-v1.5-proto.webp)
 
 To my pleasant surprise, the transfer worked perfectly on the first go.
 
-{% include gallery id="gallery7" %}
+![](/img/2019/pcb-lam-v1.5-transfer.webp)
+![](/img/2019/pcb-lam-v1.5-etch.webp)
+![](/img/2019/pcb-lam-v1.5-after-etch.webp)
 
 The rest of the assembly process for the electronics was relatively straightforward.
 
-{% include gallery id="gallery8" %}
+![](/img/2019/pcb-lam-v1.5-pcb-assembled.webp)
+![](/img/2019/pcb-lam-v1.5-assembled-bottom.webp)
 
 ### Finishing Up the Hardware
 
 With the electronics done and the motor control ready, it was time to put everything together into one compact package.
 
-{% include gallery id="gallery9" %}
+![](/img/2019/pcb-lam-v1.5-cad.webp)
+![](/img/2019/pcb-lam-v1.5-half-assembled.webp)
 
 The main safety issue is still some exposed high voltage lines, but for the most part they’re tucked away. For maximum safety, in the future I can make a shroud for the electronics and ground any exposed metal.
 
@@ -185,12 +152,13 @@ The rest of the code was pretty straightforward. Part of it was getting pin chan
 
 The last thing to do was tune the PID loop for the heater. One thing I heard about and always wanted to try was using a computer to build a model of a system and then solving for the PID constants. I found out that I could use MATLAB and Simulink to do just this.
 
-{% include figure image_path="/assets/img/2019/pcb-lam-v1.5-systemid.jpg" %}
+![](/img/2019/pcb-lam-v1.5-systemid.webp)
 
 The gist of system identification is to collect a bunch of input and output data and throw it into PID Tuner to identify the system and then specify some parameters for the PID loop to get a desired response time and overshoot. After that, throw the constants into Simulink to see how the model behaves. One thing to keep in mind is that there is a maximum value for the input. You can’t turn the heater higher than a 100%.
 
-{% include gallery id="gallery10" %}
+![](/img/2019/pcb-lam-v1.5-simulink.webp)
+![](/img/2019/pcb-lam-v1.5-simulink-final.webp)
 
 I’m not completely sure why, but the values the PID loop puts out in real life tend to swing between the minimum and maximum. Still, the temperature graph matched the model pretty well, so it all works out. Low overshoot and fast response time, exactly what I wanted.
 
-{% include figure image_path="/assets/img/2019/pcb-lam-v1.5.jpg" %}
+![](/img/2019/pcb-lam-v1.5.webp)

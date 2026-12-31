@@ -1,27 +1,22 @@
 ---
 title: MCS-12085 - Mouse Sensor
-date: 2019-07-04
-categories: cool-chips
-excerpt: A pretty cool sensor salvaged from a really old mouse.
-header:
-  teaser: /assets/img/2019/mcs12085-bottom.jpg
-
-gallery:
-  - image_path: /assets/img/2019/mcs12085-top.jpg
-  - image_path: /assets/img/2019/mcs12085-bottom.jpg
+description: A pretty cool sensor salvaged from a really old mouse.
+image: /img/2019/mcs12085-bottom.webp
+tags: [other]
 ---
 
-<sub>Written 8-19-19</sub>
+**Written 8-19-19**
 
 During one of my random thoughts, I had the idea of taking apart a mouse and reverse engineering its sensor for use with an Arduino. Rummaging through my dad’s old electronics, I found a PS2 mouse that I was pretty sure we would never use. First I used a PS2 library to communicate with the mouse and make sure it was still working. After that I took it apart to take a look at its sensor.
 
 As it turns out, this mouse (I think it was a Dell) used a MCS-12085. It’s so old that I couldn’t find any major electronics distributors selling it. Surprisingly though, there are a bunch of articles online about this sensor. I proceeded to desolder this sensor and its associated components to put together my own board.
 
-{% include gallery %}
+![](/img/2019/mcs12085-top.webp)
+![](/img/2019/mcs12085-bottom.webp)
 
 While there were libraries available, the communication method shown in [datasheet](http://www.rmrsystems.co.uk/download/MCS12085.pdf) looked pretty simple so I decided it was the perfect exercise to do. I looked at code from this [library](https://github.com/jgrahamc/mcs12085) for inspiration.
 
-{% highlight C %}
+```C++
 #define CLK_PIN 11
 #define DAT_PIN 12
 
@@ -82,6 +77,6 @@ void mcs12085_write_byte(uint8_t val) {
     digitalWrite(CLK_PIN, HIGH);
   }
 }
-{% endhighlight %}
+```
 
 The sensor actually worked really well. I’ll probably use it for some kind of robot in the future but for now it’s nice to add another sensor to my repertoire.

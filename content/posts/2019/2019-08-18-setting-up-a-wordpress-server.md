@@ -1,10 +1,8 @@
 ---
 title: Setting Up A WordPress Server
-date: 2019-08-18
-categories: how-to projects
-excerpt: Just about everything you need to know about setting up a WordPress server yourself.
-header:
-  teaser: /assets/img/2019/wp_test.jpg
+description: Just about everything you need to know about setting up a WordPress server yourself.
+image: /img/2019/wp_test.webp
+tags: [how-to, projects]
 ---
 
 Getting started with hosting your own website has really never been easier. However, while getting started is just a few commands away, getting something like WordPress up and running at full functionality can seem like a daunting task. When I set up my web server, I came across so many little hiccups and it felt like there was always something else to consider. Security was my main concern, but so was speed and SEO optimization. After all that I could finally focus on making content. This post will be my attempt at a comprehensive how-to combining all the things I’ve learned along the way on setting up my very own WordPress site from scratch.
@@ -29,23 +27,23 @@ First, go to a website like [whatismyip.com](https://www.whatismyip.com) while o
 
 Now login to the domain registrar where you bought your domain, or the free DNS service if you’re using that. I’m using Google Domains, but these instructions should be applicable to other registrars.
 
-{% include figure image_path="/assets/img/2019/googledomains_1.jpg" %}
+![](/img/2019/googledomains_1.webp)
 
 Click on “Manage”.
 
-{% include figure image_path="/assets/img/2019/googledomains_2.jpg" %}
+![](/img/2019/googledomains_2.webp)
 
 Click on “DNS”.
 
-{% include figure image_path="/assets/img/2019/googledomains_3.jpg" %}
+![](/img/2019/googledomains_3.webp)
 
 Finally scroll all the way down and add two entries to “Custom resource records.” Replace the IP address with your own recorded IP address.
 
 DNS records take some time to update, around 20 minutes for Google Domains. To check if the DNS is updated, try the following command in your terminal (“-n” instead of “-c” for Windows):
 
-{% highlight bash %}
+```bash
 ping -c 5 <domain name>
-{% endhighlight %}
+```
 
 If it all works out, you should see your IP address from earlier!
 
@@ -71,29 +69,29 @@ Now plug in your server and connect the ethernet cable from your server to your 
 
 I cannot stress enough the importance of having a strong password for everything, especially when setting up a web server. To change your password, run the following:
 
-{% highlight bash %}
+```bash
 passwd
-{% endhighlight %}
+```
 
 Now we need to update everything so run:
 
-{% highlight bash %}
+```bash
 sudo apt update && sudo apt upgrade
-{% endhighlight %}
+```
 
 `update` updates the list of packages and their versions while `upgrade` does the actual upgrading of the packages to their latest versions. Ubuntu Server does this update process automatically, but it doesn’t hurt to check every once in awhile.
 
 SSH should be enabled by default, but just in case, run:
 
-{% highlight bash %}
+```bash
 sudo apt install openssh-server
-{% endhighlight %}
+```
 
 I usually install a text editor at this point, which in my case is vim. You can use nano, but I think it’s worth it to learn vim.
 
-{% highlight bash %}
+```bash
 sudo apt install vim
-{% endhighlight %}
+```
 
 For future reference, I tend to run a lot of commands from the home directory. I will assume you have basic knowledge of vim. All you really need to know is press esc then type `wq` to save and quit and also press i to enter typing mode. I’ll also assume you know how to use `cd` to change directories and all that. The basics of getting around a terminal really.
 
@@ -101,30 +99,30 @@ For future reference, I tend to run a lot of commands from the home directory. I
 
 Just like how your external IP address changes, every device on your local network’s internal IP address can change too. First, we’ll setup a static IP on your server. Run the following:
 
-{% highlight bash %}
+```bash
 cd /etc/netplan
 ls
-{% endhighlight %}
+```
 
 There should be a .yaml file in the directory. We’re going to edit it.
 
-{% highlight bash %}
+```bash
 vim <file name>.yaml
-{% endhighlight %}
+```
 
 Change it from something that looks like this:
 
-{% highlight yaml %}
+```yaml
 network:
     version: 2
     ethernets:
         eth0:
             dhcp4: false
-{% endhighlight %}
+```
 
 To something like this:
 
-{% highlight yaml %}
+```yaml
 network:
     version: 2
     ethernets:
@@ -134,21 +132,21 @@ network:
             gateway4: 192.168.0.1
             nameservers:
                 addresses: [8.8.8.8,8.8.4.4]
-{% endhighlight %}
+```
 
 Keep in mind that what you put under “addresses” and “gateway4” can change slightly depending on your network, but running “ifconfig” can help you figure out what the right values are. The last 3 digits of the address in “addresses” (the \*\*\*), can be pretty much whatever you want up to 255. For more details check [here](https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux). Now run:
 
-{% highlight bash %}
+```bash
 sudo netplan apply
-{% endhighlight %}
+```
 
 Now we need to head over to your router’s admin page, usually located at something like 192.168.0.1. Every router is a little different but the gist is that we’re going to assign the MAC address of our server’s ethernet to the specific IP address we listed under “addresses,” without the /24.
 
 At this point I like to run a good old `sudo reboot`, disconnect the monitor and keyboard, and head over to my laptop to complete the rest of the setup process. Congrats, your server is headless! To login to your server you can SSH into it (you might need to install a SSH client like Putty if you’re on Windows).
 
-{% highlight bash %}
+```bash
 ssh ubuntu@<ip address>
-{% endhighlight %}
+```
 
 ## Installing the LEMP Stack
 
@@ -156,25 +154,25 @@ The LEMP stack consists of Linux, Nginx, MySQL, and PHP. It’s the backbone of 
 
 ### Installing Nginx
 
-{% highlight bash %}
+```bash
 sudo apt install nginx
-{% endhighlight %}
+```
 
 Now we need to allow Nginx through the firewall.
 
-{% highlight bash %}
+```bash
 sudo ufw allow 'Nginx Full'
 sudo ufw enable #this might warn about disrupting ssh, but it's fine
 sudo ufw status
-{% endhighlight %}
+```
 
 You’ll probably want Nginx to start up whenever your server restarts.
 
-{% highlight bash %}
+```bash
 sudo systemctl enable nginx
-{% endhighlight %}
+```
 
-{% include figure image_path="/assets/img/2019/nginx_default.jpg" %}
+![](/img/2019/nginx_default.webp)
 
 Now’s a good time to test your Nginx installation. Head over to a web browser and type in your server’s IP address (the one you use for SSH). If you see something like the right image, you’re good!
 
@@ -186,38 +184,38 @@ Currently Nginx is routing every request to the default server block, whose file
 
 First, Nginx uses the user “www-data” when interacting with the files on your website. In order to avoid file permission errors later with WordPress, we’ll add “ubuntu” to the same user group as “www-data”.
 
-{% highlight bash %}
+```bash
 sudo usermod -a -G www-data ubuntu
-{% endhighlight %}
+```
 
 Now let’s make the appropriate directories and assign proper permissions.
 
-{% highlight bash %}
+```bash
 sudo mkdir -p /var/www/matthewtran.dev/html
 sudo chown -R $USER:www-data /var/www/matthewtran.dev/html
-{% endhighlight %}
+```
 
 I generally like to remove the default html folder at this point.
 
-{% highlight bash %}
+```bash
 sudo rm -r /var/www/html
-{% endhighlight %}
+```
 
 For testing let’s create a file named index.html inside this new html folder. You can pretty much put any old html code. Here’s literally what I put:
 
-{% highlight bash %}
+```
 Welcome to matthewtran.dev!
-{% endhighlight %}
+```
 
 Now we need to tell Nginx about this new server block we made.
 
-{% highlight bash %}
+```bash
 cd /etc/nginx/sites-available
-{% endhighlight %}
+```
 
 Add the following to a new file named “matthewtran.dev”
 
-{% highlight bash %}
+```bash
 server {
     listen 80;
     listen [::]:80;
@@ -231,74 +229,74 @@ server {
         try_files $uri $uri/ /index.php?q=$uri&$args;
     }
 }
-{% endhighlight %}
+```
 
 Now we link this new config file to the sites-enabled folder.
 
-{% highlight bash %}
+```bash
 sudo ln -s /etc/nginx/sites-available/matthewtran.dev /etc/nginx/sites-enabled/
-{% endhighlight %}
+```
 
 I also like to unlink the default enabled site at this point.
 
-{% highlight bash %}
+```bash
 sudo rm /etc/nginx/sites-enabled/default
-{% endhighlight %}
+```
 
 If you’re going to add more sites, it’s also a good idea to uncomment this line in /etc/nginx/nginx.conf.
 
-{% highlight bash %}
+```bash
 server_names_hash_bucket_size 64; #uncomment this one
-{% endhighlight %}
+```
 
 Finally, we need to check our config files and restart (reload works too) Nginx to apply these updates.
 
-{% highlight bash %}
+```bash
 sudo nginx -t
 sudo systemctl restart nginx
-{% endhighlight %}
+```
 
 #### Enabling HTTPS!
 
 Enabling HTTPS on your website is an incredibly important step. Luckily, it’s pretty easy to do (and free).
 
-{% highlight bash %}
+```bash
 sudo apt install python-certbot-nginx
 sudo certbot --nginx -d matthewtran.dev -d www.matthewtran.dev
-{% endhighlight %}
+```
 
 Again, make sure to change **matthewtran.dev** to your domain name. You’ll need to enter your email, which Let’s Encrypt uses to tell you if your certificates are about to expire, in which case you’ll need to use a good old `sudo certbot renew`. We can also make that happen automatically.
 
-{% highlight bash %}
+```bash
 sudo crontab -e
-{% endhighlight %}
+```
 
 Add this line to the bottom.
 
-{% highlight bash %}
+```bash
 0 12 * * * /usr/bin/certbot renew --quiet
-{% endhighlight %}
+```
 
 Now head over to your web browser and head to your domain. You should see that it’s now secured using HTTPS!
 
 ### Installing MySQL
 
-{% highlight bash %}
+```bash
 sudo apt install mysql-server
 sudo mysql_secure_installation
-{% endhighlight %}
+```
 
 You’ll be asked to set a new set a password for a root user. There’s a bunch of questions after that I just said yes to because it’ll increase security. Now we need to allow logging in to the root user using a password.
 
-{% highlight bash %}
+```bash
 sudo mysql
-{% endhighlight %}
+```
 
-{% highlight sql %}
+```bash
 mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '<your password>';
 mysql> FLUSH PRIVILEGES;
 mysql> exit
-{% endhighlight %}
+```
 
 Now if you try `sudo mysql`, it should deny you, but try `mysql -u root -p` and you should be able to login.
 
@@ -306,13 +304,13 @@ Aside: After all this setup, I’ve realized that I didn’t actually need to en
 
 ### Installing PHP
 
-{% highlight bash %}
+```bash
 sudo apt install php-fpm php-mysql
-{% endhighlight %}
+```
 
 Now we need to tell Nginx to use PHP, so head over to your website config file in `/etc/nginx/sites-available`. Update it to look something like this (you’ll notice a bunch of extra lines that relate to HTTPS but don’t worry about those):
 
-{% highlight bash %}
+```bash
 server {
     listen 80;
     listen [::]:80;
@@ -335,20 +333,20 @@ server {
         deny all;
     }
 }
-{% endhighlight %}
+```
 
 Like before, restart nginx using `sudo nginx -t` and `sudo systemctl restart nginx`.
 
 Now head over to your website’s html folder (the one with index.html in it) and make a new file called info.php and write this in it:
 
-{% highlight php %}
+```php
 <?php
 phpinfo();
-{% endhighlight %}
+```
 
 Now if you go to `<your domain name>/info.php`, you should see a page that looks like this:
 
-{% include figure image_path="/assets/img/2019/phpinfo.jpg" %}
+![](/img/2019/phpinfo.webp)
 
 If everything’s working, it’s a good idea to remove info.php because it tells a would be hacker a lot about your website, which could be used to exploit security vulnerabilities.
 
@@ -356,43 +354,43 @@ Congrats! You’ve installed a full LEMP stack!
 
 ## Installing phpMyAdmin
 
-{% highlight bash %}
+```bash
 sudo apt install phpmyadmin
-{% endhighlight %}
+```
 
 The installation will tell you to choose between Apache and something else, but just press tab then enter to skip that. You also need to make a password for an account with username “phpmyadmin”. Use default settings for any other questions.
 
-{% highlight bash %}
+```bash
 sudo ln -s /usr/share/phpmyadmin /var/www/matthewtran.dev/html/<str>
-{% endhighlight %}
+```
 
 A lot of bots and hackers like to scan websites to see if phpMyAdmin is installed, after which they may perform a brute force attack on the login. Let’s make it harder for them by putting something random in place of `<str>`. Some people (i.e. younger me) tend to just put “phpMyAdmin”. Don’t do that.
 
 Now head over to `matthewtran.dev/<str>`, again replacing **matthewtran.dev** with your domain name, and you should see the phpMyAdmin login page like below:
 
-{% include figure image_path="/assets/img/2019/phpmyadmin.jpg" %}
+![](/img/2019/phpmyadmin.webp)
 
 Try logging into the users root or phpmyadmin with the passwords you set to see if everything’s working.
 
 Now log into the root account (or the phpmyadmin account if you grant proper permissions to it through MySQL or the root account in phpMyAdmin) because we need to create a database for WordPress.
 
-{% include figure image_path="/assets/img/2019/phpmyadmin_1.jpg" %}
+![](/img/2019/phpmyadmin_1.webp)
 
 Click on “New”.
 
-{% include figure image_path="/assets/img/2019/phpmyadmin_2.jpg" %}
+![](/img/2019/phpmyadmin_2.webp)
 
 Enter a name for your WordPress database, like “wpdata”, and press “Create”.
 
-{% include figure image_path="/assets/img/2019/phpmyadmin_3.jpg" %}
+![](/img/2019/phpmyadmin_3.webp)
 
 Click on “Privileges”.
 
-{% include figure image_path="/assets/img/2019/phpmyadmin_4.jpg" %}
+![](/img/2019/phpmyadmin_4.webp)
 
 Click on “Add user account”.
 
-{% include figure image_path="/assets/img/2019/phpmyadmin_5.jpg" %}
+![](/img/2019/phpmyadmin_5.webp)
 
 Finally, enter a username for your WordPress database user account, pick localhost under “Host name:” and enter a strong password. You will provide these account details to your WordPress installation later.
 
@@ -400,13 +398,13 @@ Finally, enter a username for your WordPress database user account, pick localho
 
 Let’s secure phpMyAdmin further by disabling the root login.
 
-{% highlight bash %}
+```bash
 sudo vim /etc/phpmyadmin/conf.d/pma_secure.php
-{% endhighlight %}
+```
 
 Add this to it, taking care to make any random 32 character string in place of `<random string>`.
 
-{% highlight php %}
+```php
 <?php
 $cfg['blowfish_secret'] = '<random string>';
 $i=0;
@@ -415,31 +413,31 @@ $cfg['Servers'][$i]['auth_type'] = 'cookie';
 $cfg['Servers'][$i]['AllowNoPassword'] = false;
 $cfg['Servers'][$i]['AllowRoot'] = false;
 ?>
-{% endhighlight %}
+```
 
 ### HTTP Basic Authentication
 
 To prevent brute force attacks in the case of someone finding your phpMyAdmin login page, let’s add another layer of authentication before anyone even gets to that page. First you need to come up with another secure password, different from all the other ones you’ve used of course, and run it through the following when it asks:
 
-{% highlight bash %}
+```bash
 openssl passwd -apr1 > pma_passwd
-{% endhighlight %}
+```
 
 The OpenSSL utility outputs a really long hash of your password, which we’ll send to the file pma\_passwd for ease of use. Now edit that file and make it look something like this:
 
-{% highlight bash %}
+```bash
 <username>:<hash>
-{% endhighlight %}
+```
 
 Replace `<username>`; with one of your choosing. `<hash>` is the hash that was already there when you opened the file. Now let’s move this to the nginx folder.
 
-{% highlight bash %}
+```bash
 sudo mv pma_passwd /etc/nginx
-{% endhighlight %}
+```
 
 Remember that config file from earlier in `/etc/nginx/sites-available`? Let’s edit it and add a couple lines so it looks like this:
 
-{% highlight bash %}
+```bash
 server {
     # other code
     # replace <str> with your <str> from earlier
@@ -449,11 +447,11 @@ server {
     }
     # other code
 }
-{% endhighlight %}
+```
 
 Now restart Nginx again (`sudo nginx -t` and `sudo systemctl restart nginx`) and try to access your phpMyAdmin screen again and you’ll see something like this:
 
-{% include figure image_path="/assets/img/2019/auth_basic.jpg" %}
+![](/img/2019/auth_basic.webp)
 
 Enter the username and password you used and you should be in. Congrats, your phpMyAdmin is now pretty secure!
 
@@ -463,17 +461,17 @@ This should deter bots since, as far as my logs from my WordPress login page sho
 
 With everything in place, we finally get to the setup of WordPress itself. We start by downloading and unzipping the source files for WordPress.
 
-{% highlight bash %}
+```bash
 wget -O latest.zip https://wordpress.org/latest.zip
 unzip latest.zip
-{% endhighlight %}
+```
 
 The resulting wordpress folder contains all the WordPress files which we will now move into the html folder of your website. Delete everything in that folder and then move the WordPress files over.
 
-{% highlight bash %}
+```bash
 sudo rm -r /var/www/matthewtran.dev/html
 sudo mv wordpress/* /var/www/matthewtran.dev/html
-{% endhighlight %}
+```
 
 Now head over to your website and you should see the WordPress installation screen. It’s a pretty straightforward process. Just follow through all the instructions, taking care to give it the username and password for the account for the WordPress database from earlier. Also you’re going to create an administrator account for your website so make sure to pick a username that isn’t “admin” and a very strong password as always.
 
@@ -483,24 +481,24 @@ Congratulations! You’ve done the basic setup of your WordPress server. Now ont
 
 First, let’s change the group of every file to www-data.
 
-{% highlight bash %}
+```bash
 sudo chown -R $USER:www-data /var/www/matthewtran.dev/html
-{% endhighlight %}
+```
 
 To prevent an error about asking for FTP credentials, we need to modify `wp-config.php`. Go ahead and open it in Vim and at the very bottom of the file add the following.
 
-{% highlight php %}
+```php
 define('FS_METHOD','direct');
-{% endhighlight %}
+```
 
 Chances are you won’t be able post or change your themes or anything because of permission errors. Let’s fix those.
 
-{% highlight bash %}
+```bash
 cd /var/www/matthewtran.dev/html
 sudo find ./ -type f -exec chmod 664 {} +
 sudo find ./ -type d -exec chmod 775 {} +
 sudo chmod 660 wp-config.php
-{% endhighlight %}
+```
 
 This sets the proper permissions so WordPress is able to modify everything and update itself. Notice that we did `chmod 660` on wp-config.php. That file actually stores the credentials for your WordPress database in plaintext, so it’s imperative that no one except WordPress can access it. We’ll be adding a bit more security to it soon.
 
@@ -508,19 +506,19 @@ This sets the proper permissions so WordPress is able to modify everything and u
 
 You may have noticed that anyone can get into your login page simply by typing `<domain>/wp-login.php` or `<domain>/wp-admin` (`wp-admin` actually redirects to `wp-login.php`). There are plugins like Jetpack and WordFence (which I highly recommend installing) that help secure your site against brute force attacks but let’s add another layer of security. The instructions for this are pretty much the same as when we secured phpMyAdmin.
 
-{% highlight bash %}
+```bash
 openssl passwd -apr1 > wp_passwd
-{% endhighlight %}
+```
 
 Like before, edit `wp_passwd` with a username.
 
-{% highlight bash %}
+```bash
 sudo mv wp_passwd /etc/nginx
-{% endhighlight %}
+```
 
 Now let’s enable authentication in the config file in /etc/nginx/sites-available. We’ll also deny access to wp-config.php outright so no one can access it.
 
-{% highlight bash %}
+```bash
 server {
     # other code
     location /wp-config.php {
@@ -536,7 +534,7 @@ server {
     }
     # other code
 }
-{% endhighlight %}
+```
 
 Now let’s restart Nginx and test it out. If you try `<domain>/wp-config.php` you should get a 403 error. If you try `<domain>/wp-login.php` you should see a place to enter a username and password just like with phpMyAdmin. Perfect!
 
@@ -589,7 +587,7 @@ Restoring is also relatively simple, just copy over the html folder and then hea
 
 Congratulations! You’ve just set up your very own WordPress server from scratch. It’s quite the journey but it’s rewarding in the end. Now go off and install themes, make posts, or really anything. WordPress is quite an impressive platform and you can do so much on it. Good luck!
 
-#### Sources (Check these out for more details!)
+### Sources (Check these out for more details!)
 
 - <https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux>
 - <https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-ubuntu-18-04>
