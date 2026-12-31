@@ -16,3 +16,5 @@ Themes are downloaded by cloning with `--depth=1` and deleting the `.git` folder
     - Modify `toc.html` and `taxonomy.html` to remove icons
     - Modify `404.html` to add an image
     - Modify `layout/article.scss` to tweak image size
+    - Modify `general.scss` to disable link hover transition
+    - Modify `compact.html` and `details.html` to fix warning
