@@ -147,9 +147,7 @@
     padding: 0 var(--card-padding);
     margin-top: var(--spacing-lg);
 
-    @include respond(lg) {
-        display: none;
-    }
+    display: none;
 
     details {
         background-color: var(--card-background);

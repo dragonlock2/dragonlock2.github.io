@@ -12,8 +12,6 @@ hugo server
 cwebp <image>.<ext> -o <image>.webp
 ```
 
-TODO center everything (post in middle and author on left?)
-
 TODO google analytics
 TODO paginate at 12 or whatever feels good
 TODO utterances comments

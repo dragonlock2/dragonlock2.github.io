@@ -43,12 +43,19 @@ menu:
       params:
         icon: mail
       weight: 30
-Params:
+params:
   favicon: /img/favicon.png
   mainSections: [posts]
   sidebar:
     avatar: /img/bio.webp
     subtitle: Hi! I'm a human being who loves to learn new things and create cool projects.
+  widgets:
+    homepage:
+      - type: search
+      - type: tag-cloud
+    page:
+      - type: search
+      - type: toc
   dateFormat:
     published: "January 02, 2006"
   article:
