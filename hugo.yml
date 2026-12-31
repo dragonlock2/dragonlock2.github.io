@@ -57,6 +57,9 @@ params:
       - type: search
       - type: toc
   dateFormat:
-    published: "January 02, 2006"
+    published: January 02, 2006
   article:
     readingTime: false
+services:
+  googleAnalytics:
+    id: G-WH7WNE01V5

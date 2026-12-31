@@ -18,15 +18,19 @@
                 img {
                     height: 15vh;
                     max-width: 100%;
-                    margin: var(--card-padding);
-                    margin-bottom: calc(var(--card-padding) / -2);
+                    padding: var(--card-padding);
+                    padding-bottom: 0;
                     object-fit: cover;
                 }
             }
 
             .article-details {
-                margin: var(--card-padding);
-                margin-bottom: 0;
+                padding: var(--card-padding);
+                padding-bottom: 0;
+            }
+
+            .article-image + .article-details {
+                padding-top: calc(var(--card-padding) / 2);
             }
         }
 

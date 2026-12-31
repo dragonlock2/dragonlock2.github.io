@@ -20,8 +20,8 @@
             img {
                 height: 15vh;
                 max-width: 100%;
-                margin: var(--card-padding);
-                margin-bottom: calc(var(--card-padding) / -2);
+                padding: var(--card-padding);
+                padding-bottom: 0;
                 object-fit: cover;
             }
         }
@@ -32,8 +32,15 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin: var(--card-padding);
     gap: var(--spacing-md);
+}
+
+.article-header .article-details {
+    padding: var(--card-padding);
+}
+
+.article-image + .article-details {
+    padding-top: calc(var(--card-padding) / 2);
 }
 
 .article-title {

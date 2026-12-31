@@ -12,12 +12,10 @@ hugo server
 cwebp <image>.<ext> -o <image>.webp
 ```
 
-TODO google analytics
-TODO paginate at 12 or whatever feels good
-TODO utterances comments
 TODO resume page
-TODO 404 page
+TODO utterances comments
 TODO move posts
+TODO paginate at 12 or whatever feels good
 
 TODO github actions
 TODO move resume to typst

@@ -14,3 +14,4 @@ Themes are downloaded by cloning with `--depth=1` and deleting the `.git` folder
     - Modify `layout/article.scss` to fix background color in light mode
     - Modify `variables.scss` and `grid.scss` to tweak spacing
     - Modify `toc.html` and `taxonomy.html` to remove icons
+    - Modify `404.html` to add an image
