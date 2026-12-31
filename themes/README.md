@@ -11,3 +11,5 @@ Themes are downloaded by cloning with `--depth=1` and deleting the `.git` folder
     - Modify `article.scss` and `layout/article.scss` to tweak post image
     - Modify `menu.scss` to tweak menu size
     - Modify `article.scss`, `normalize.scss`, and `variables.scss` to tweak font sizes
+    - Modify `layout/article.scss` to fix background color in light mode
+    - Modify `variables.scss` to tweak spacing

@@ -17,7 +17,7 @@
 
     --tag-border-radius: 4px;
 
-    --section-separation: 40px;
+    --section-separation: 15px;
 
     &[data-scheme="dark"] {
         --body-background: #303030;
@@ -51,7 +51,7 @@
 
     --card-border-radius: 10px;
 
-    --card-padding: 20px;
+    --card-padding: 12px;
 
     @include respond(md) {
         --card-padding: 25px;
@@ -162,11 +162,7 @@
 
 :root {
     --menu-icon-separation: 40px;
-    --container-padding: 15px;
-
-    @include respond(md) {
-        --container-padding: 20px;
-    }
+    --container-padding: 10px;
 
     --widget-separation: var(--section-separation);
 

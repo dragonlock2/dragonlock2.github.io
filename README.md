@@ -12,7 +12,6 @@ hugo server
 cwebp <image>.<ext> -o <image>.webp
 ```
 
-TODO shrink gaps on mobile
 TODO center everything (post in middle and author on left?)
 
 TODO google analytics
