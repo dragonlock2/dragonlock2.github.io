@@ -1,17 +1,11 @@
 ---
 title: Pi Zero W USB Dongle
-date: 2018-08-10
-categories: projects
-excerpt: All the power, convenience, and GPIO of a Raspberry Pi in the compact form factor of a USB stick.
-header:
-  teaser: /assets/img/2018/pi0w-dongle-capped.jpg
-
-gallery:
-  - image_path: /assets/img/2018/pi0w-dongle-capped.jpg
-  - image_path: /assets/img/2018/pi0w-dongle-uncapped.jpg
+description: All the power, convenience, and GPIO of a Raspberry Pi in the compact form factor of a USB stick.
+image: /img/2018/pi0w-dongle-capped.webp
+tags: [projects]
 ---
 
-<sub>Written 8-27-19</sub>
+**Written 8-27-19**
 
 Among all the really cool things that a Pi Zero W can do is turning into a USB dongle. Power is provided over USB and the Pi shares your computer’s internet connection. All the power, convenience, and GPIO of a Raspberry Pi in a little USB stick.
 
@@ -32,10 +26,11 @@ In order to do that last command you’ll need to share your internet connection
 
 With the software set up, I proceeded to work on a case. Firing up Fusion 360, I got to modeling.
 
-{% include figure image_path="/assets/img/2018/pi0w-dongle-cad.jpg" %}
+![](/img/2018/pi0w-dongle-cad.webp)
 
 After printing it and lots of sanding to get every edge smooth, I had this.
 
-{% include gallery %}
+![](/img/2018/pi0w-dongle-capped.webp)
+![](/img/2018/pi0w-dongle-uncapped.webp)
 
 One thing I really liked about my 3D print is the fit of the cap. Inspired by the feel of a Patriot USB flash drive I had laying around, I eyeballed a couple of bumps on the cap. To my surprise, in one try I ended up with a cap that has a very satisfying slide and tactile click.

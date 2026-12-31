@@ -1,21 +1,11 @@
 ---
 title: HOPE PCB Decal
-date: 2018-12-05
-categories: school
-excerpt: An excellent crash course on the circuit board design process. It's also the perfect intro to my favorite EDA software KiCad.
-header:
-  teaser: /assets/img/2018/pcbdecal-top.jpg
-
-gallery:
-  - image_path: /assets/img/2018/pcbdecal-pcb-top.jpg
-  - image_path: /assets/img/2018/pcbdecal-pcb-bot.jpg
-  - image_path: /assets/img/2018/pcbdecal-render-top.jpg
-  - image_path: /assets/img/2018/pcbdecal-render-bot.jpg
-  - image_path: /assets/img/2018/pcbdecal-top.jpg
-  - image_path: /assets/img/2018/pcbdecal-bot.jpg
+description: An excellent crash course on the circuit board design process. It's also the perfect intro to my favorite EDA software KiCad.
+image: /img/2018/pcbdecal-top.webp
+tags: [school]
 ---
 
-<sub>Written 8-23-19</sub>
+**Written 8-23-19**
 
 I absolutely loved this class because it introduced me to an excellent piece of PCB design software: KiCad. I used EAGLE in the past, but found that the learning curve was steep and finding footprints and schematic symbols was a pain. Well that was like 4 years ago so things have definitely improved since then. Then I tried EasyEDA. Since I was still basically a beginner, it proved the perfect learning ground to teach me the ins and outs of PCB design. Eventually though, I wanted something more.
 
@@ -25,6 +15,10 @@ During the class, we learned all about making a PCB from scratch. Covering topic
 
 For our final project, we were given the flexibility of designing our own project. Still wanting to make another lightsaber, I decided to design a board for just that. It was also the perfect opportunity to dive a little deeper into ARM, so I picked out the cheapest STM32 chip I could find that had every feature I needed and continued from there.
 
-{% include figure image_path="/assets/img/2018/pcbdecal-schematic.jpg" %}
-
-{% include gallery layout="half" %}
+![](/img/2018/pcbdecal-schematic.webp)
+![](/img/2018/pcbdecal-pcb-top.webp)
+![](/img/2018/pcbdecal-pcb-bot.webp)
+![](/img/2018/pcbdecal-render-top.webp)
+![](/img/2018/pcbdecal-render-bot.webp)
+![](/img/2018/pcbdecal-top.webp)
+![](/img/2018/pcbdecal-bot.webp)

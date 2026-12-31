@@ -1,17 +1,11 @@
 ---
 title: STM32 Gaming Keypad
-date: 2018-07-17
-categories: projects
-excerpt: A fun little keypad mostly used to make sure I don't break my keyboard with how much gaming I do.
-header:
-  teaser: /assets/img/2018/stm32keypad-top.jpg
-
-gallery:
-  - image_path: /assets/img/2018/stm32keypad-top.jpg
-  - image_path: /assets/img/2018/stm32keypad-back.jpg
+description: A fun little keypad mostly used to make sure I don't break my keyboard with how much gaming I do.
+image: /img/2018/stm32keypad-top.webp
+tags: [projects]
 ---
 
-<sub>Written 8-28-19</sub>
+**Written 8-28-19**
 
 Since I recently found out about the STM32 Blue Pill board, I saw it as the perfect opportunity to dive right into learning ARM. The STM32 Blue Pill board costs only about $2 on eBay and boasts a number of advantages over standard Arduino boards. The one thing I was always interested in was building a gaming keypad. Of course, I could’ve just used an Arduino Leonardo or a Teensy, but then I wouldn’t really be learning anything and it’d cost more.
 
@@ -23,25 +17,26 @@ During the school year, I found out that Arrow was selling Cherry MX switches fo
 
 First, I used EasyEDA to design a board that could hold all the switches. Since I just needed a plate to add rigidity and hold switches in place, I didn’t add any traces.
 
-{% include figure image_path="/assets/img/2018/stm32keypad-pcb.jpg" %}
+![](/img/2018/stm32keypad-pcb.webp)
 
 Then I launched Fusion 360 and modeled a case for the board.
 
-{% include figure image_path="/assets/img/2018/stm32keypad-cad.jpg" %}
+![](/img/2018/stm32keypad-cad.webp)
 
 Next I looked into making keycaps. Due to the tight spacing I used to fit 24 switches onto the limited size of my FR4, it wasn’t compatible with standard keycaps. Trying some caps on Thingiverse, I found one that had a good fit and was relatively easy to bring into Fusion 360 and modify.
 
-{% include figure image_path="/assets/img/2018/stm32keypad-cap.jpg" %}
+![](/img/2018/stm32keypad-cap.webp)
 
 After making the PCB using my hybrid mill etch method and printing out the parts, I got to assembly. It was a bit hard cramming all the wires in, but I eventually did it and hot glued everything down.
 
-{% include gallery %}
+![](/img/2018/stm32keypad-top.webp)
+![](/img/2018/stm32keypad-back.webp)
 
 ## Software
 
 After finishing the hardware, I got onto writing the code. I started by making a device descriptor that could send two different reports, one for mouse commands and one for keyboard commands. The computer distinguishes these two reports using a report id. I used this [tool](https://www.usb.org/document-library/hid-descriptor-tool) to help out.
 
-{% highlight C %}
+```C
 0x05, 0x01, // Usage Page (Generic Desktop Ctrls)
 0x09, 0x06, // Usage (Keyboard)
 0xA1, 0x01, // Collection (Application)
@@ -93,11 +88,11 @@ After finishing the hardware, I got onto writing the code. I started by making a
 0xC0,       //   End Collection
 0xC0,       // End Collection */
 // 95 bytes
-{% endhighlight %}
+```
 
 After that I wrote the structs for the reports and the code to handle each switch’s keypress. Here’s my [code](https://gist.github.com/dragonlock2/ae8e986bfac5201c19ba32f75179c6cb). I don’t like the large, repetitive switch case statement, but it’s what I came up with at the time and is pretty user friendly. It’s currently setup to play Destiny 2.
 
-#### Sources: (Check these out!)
+### Sources: (Check these out!)
 
 - <https://notes.iopush.net/stm32-custom-usb-hid-step-by-step-2/>
 - <https://eleccelerator.com/tutorial-about-usb-hid-report-descriptors/>

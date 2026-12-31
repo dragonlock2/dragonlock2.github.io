@@ -1,42 +1,11 @@
 ---
 title: Mission Possible 2018
-date: 2018-05-20
-categories: projects school scioly
-excerpt: For the SciOly 2018 season, I tackled the numerous challenges involved in making a device for the Mission Possible event and placed 2nd at Nationals.
-header:
-  teaser: /assets/img/2018/mission-v2-comp-4.jpg
-
-gallery:
-  - image_path: /assets/img/2018/mission-v1-cad-front.jpg
-  - image_path: /assets/img/2018/mission-v1-cad-back.jpg
-
-gallery2:
-  - image_path: /assets/img/2018/mission-v1-eda-big.jpg
-  - image_path: /assets/img/2018/mission-v1-eda-mini.jpg
-
-gallery3:
-  - image_path: /assets/img/2018/mission-v1-front.jpg
-  - image_path: /assets/img/2018/mission-v1-back.jpg
-
-gallery4:
-  - image_path: /assets/img/2018/mission-v2-cad-front.jpg
-  - image_path: /assets/img/2018/mission-v2-cad-back.jpg
-
-gallery5:
-  - image_path: /assets/img/2018/mission-v2-pcb-plated.jpg
-  - image_path: /assets/img/2018/mission-v2-pcb-test.jpg
-  - image_path: /assets/img/2018/mission-v2-allpcb.jpg
-  - image_path: /assets/img/2018/mission-v2-reflowed.jpg
-  - image_path: /assets/img/2018/mission-v2-soldered.jpg
-
-gallery6:
-  - image_path: /assets/img/2018/mission-v2-comp-1.jpg
-  - image_path: /assets/img/2018/mission-v2-comp-3.jpg
-  - image_path: /assets/img/2018/mission-v2-comp-4.jpg
-  - image_path: /assets/img/2018/mission-v2-comp-2.jpg
+description: For the SciOly 2018 season, I tackled the numerous challenges involved in making a device for the Mission Possible event and placed 2nd at Nationals.
+image: /img/2018/mission-v2-comp-4.webp
+tags: [projects, school, scioly]
 ---
 
-<sub>Written 9-1-19</sub>
+**Written 9-1-19**
 
 Coming in to senior year, one of the events that I was excited to have come in from rotation was Mission Possible. The gist of the event is to build a Rube Goldberg machine that comprises of various defined tasks. What I especially liked about this year’s rules was that microcontrollers were allowed. After getting the rules, I immediately got to brainstorming the most efficient and compact way to do every task and maximize points. I also noted the vagueness of various different rules that would prove a huge pain later in the year when clarifications would come out that changed the standard interpretation.
 
@@ -66,7 +35,8 @@ I started v1 right when the rules came out in September. Since I never built a M
 
 Easily the most revolutionary thing I taught myself the past summer was building assemblies in Fusion 360 or at least designing multiple parts that fit together in one file. Yes, I did learn this a little late because I didn’t have a teacher for CAD up until senior year. Well, after a huge brainstorming session, I got to designing v1.
 
-{% include gallery %}
+![](/img/2018/mission-v1-cad-front.webp)
+![](/img/2018/mission-v1-cad-back.webp)
 
 I could go off about how I designed each task, but considering how long that would take because of the numerous tasks, I’ll just elaborate in the v2 section.
 
@@ -76,17 +46,18 @@ After printing out the parts and using my CNC router to make the backboard and b
 
 Based off of the initial release of the rules, I used one microcontroller (Teensy 3.6) to control everything. To comply with the rules, in the code I made sure each task clearly triggered the next one if successful. I spent a good 3 hours soldering together what I called the motherboard.
 
-{% include figure image_path="/assets/img/2018/mission-v1-motherboard.jpg" %}
+![](/img/2018/mission-v1-motherboard.webp)
 
 During tryouts, one of my coaches Mr. Kim noted that using one microcontroller was pushing the wording of the rules a bit. He was right because later on there was a clarification that said microcontrollers could only be used for one task each. Thankfully I made the switch before then so it didn’t catch me off guard.
 
 Using EasyEDA, I designed a general purpose Arduino based board for use in v1. This was also my opportunity to dive deep into using SMD components because I needed these boards to be small. I also made a mini ATtiny10 board for the simpler tasks and to start learning how to use Atmel Studio 7.
 
-{% include gallery id="gallery2" %}
+![](/img/2018/mission-v1-eda-big.webp)
+![](/img/2018/mission-v1-eda-mini.webp)
 
 Initially for cost and time reasons I wanted to mill the boards at home. After finding out about [ALLPCB](https://www.allpcb.com), I settled for trying to make the boards at home while waiting for the ones from ALLPCB to come in. It was then that I realized that milling boards at home is only viable for a prototype or one-off, but definitely not when you need a bunch.
 
-{% include figure image_path="/assets/img/2018/mission-v1-boards.jpg" %}
+![](/img/2018/mission-v1-boards.webp)
 
 Rewiring the entire v1 for use with individual boards was a bit of a pain but I was successful.
 
@@ -94,7 +65,8 @@ Rewiring the entire v1 for use with individual boards was a bit of a pain but I 
 
 v1 performed all of its tasks perfectly. In terms of points achievable that didn’t involve size, it got pretty much all of them. However, after multiple rule changes and clarifications that meant going back to the drawing board on some tasks and also wanting to make it smaller for easier transport, I did feel the need to build another one.
 
-{% include gallery id="gallery3" %}
+![](/img/2018/mission-v1-front.webp)
+![](/img/2018/mission-v1-back.webp)
 
 ## v2
 
@@ -148,7 +120,7 @@ Getting a small 0.5kg weight was definitely the trickiest part. I used copper pl
 
 That’s when I realized I had a relatively dense (still less than half of tungsten) material right at home. My invitational medals! They were the perfect size to build weights with. After some measurements, I determined I needed 19 medals to get ~0.54kg. Good thing I had 49 1st place invitational medals from my 6 years in SciOly.
 
-{% include figure image_path="/assets/img/2018/mission-v2-medals.jpg" %}
+![](/img/2018/mission-v2-medals.webp)
 
 #### 0.5 IMA Pulley
 
@@ -192,7 +164,8 @@ This one was pretty trivial. I did however have to modify some libraries to get 
 
 Just like v1, I designed all the parts in one file in order to make sure everything fit together and didn’t interfere.
 
-{% include gallery id="gallery4" %}
+![](/img/2018/mission-v2-cad-front.webp)
+![](/img/2018/mission-v2-cad-back.webp)
 
 Like v1, the backboard and base were CNC milled out of some nice plywood I got from Home Depot. All the parts were printed in Inland Pink PLA.
 
@@ -200,11 +173,15 @@ Like v1, the backboard and base were CNC milled out of some nice plywood I got f
 
 Like with v1, I designed the board in EasyEDA, but I was able to make it much smaller this time because I didn’t need to make room for a stepper driver. I used a QFN package for the microcontroller because I built a reflow oven earlier in the year. It was also an excellent opportunity to learn about the new Atmega328PB which had a few advantages over the older Atmega328P. I also used a TPN2R304PL MOSFET after finding out about Toshiba’s excellent line of MOSFETs while taking apart an ESC.
 
-{% include figure image_path="/assets/img/2018/mission-v2-eda.jpg" %}
+![](/img/2018/mission-v2-eda.webp)
 
 Before I sent my board to ALLPCB, I made one at home using my hybrid etch and mill method.
 
-{% include gallery id="gallery5" %}
+![](/img/2018/mission-v2-pcb-plated.webp)
+![](/img/2018/mission-v2-pcb-test.webp)
+![](/img/2018/mission-v2-allpcb.webp)
+![](/img/2018/mission-v2-reflowed.webp)
+![](/img/2018/mission-v2-soldered.webp)
 
 One issue I had with the boards was they weren’t very noise resistant despite the capacitor. So when using it with a noisy digital servo, the microcontroller randomly resets. I added a capacitor to the servo and that fixed things.
 
@@ -218,7 +195,10 @@ Having recently just learned about #ifdef and #define, I used them as the basis 
 
 At the end of the day, I had an excellent Mission Possible device. It satisfied basically every one of my requirements. It was compact, reliable, modular, easy to use, maximized points, and most of all it was pink. I didn’t get any close up pics of it before I donated it, but here’s some pics of me at Nationals.
 
-{% include gallery id="gallery6" %}
+![](/img/2018/mission-v2-comp-1.webp)
+![](/img/2018/mission-v2-comp-3.webp)
+![](/img/2018/mission-v2-comp-4.webp)
+![](/img/2018/mission-v2-comp-2.webp)
 
 I ended up getting 2nd at Nationals, which I thought was pretty dang good. After all, my device did only cost about $300 and I had very little help in designing and building it.
 

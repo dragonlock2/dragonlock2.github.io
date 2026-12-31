@@ -1,13 +1,11 @@
 ---
 title: How To Get Into UC Berkeley
-date: 2018-04-01
-categories: other
-excerpt: A half-joking but totally true recount of how I got into UC Berkeley.
-header:
-  teaser: /assets/img/2018/uc-berks.jpg
+description: A half-joking but totally true recount of how I got into UC Berkeley.
+image: /img/2018/uc-berks.webp
+tags: [other]
 ---
 
-<sub>Written 9-1-19</sub>
+**Written 9-1-19**
 
 a.k.a. How To Get Rejected From MIT, CalTech, and Stanford.
 
@@ -27,4 +25,4 @@ This is actually going to be a half-joking but totally true retelling of how I g
 
 **Real talk:** UC Berkeley was my safety, but it ended up being the best thing that ever happened to me. For real this is an incredible school. I wouldn’t trade it for the world. The people, the culture, just everything, it’s all amazing. In all honesty, I did spend over a week on each of my private school apps but didn’t get in. Sometimes life just has a funny way of placing you where you’re meant to be. Just follow your passion and keep doing what you love to do and everything will work out.
 
-Click [here](/assets/pdf/UC-App.pdf) for a pdf of my UC essays.
+Click [here](/pdf/UC-App.pdf) for a pdf of my UC essays.
