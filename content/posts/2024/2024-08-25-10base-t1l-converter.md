@@ -1,16 +1,14 @@
 ---
 title: 10BASE-T1L Converter w/ PoE+PoDL
-date: 2024-8-25
-categories: projects
-excerpt: Converts 10BASE-T to 10BASE-T1L. Powerable over PoE or PoDL and can be a PoDL injector. Theoretically works over 1km.
-header:
-  teaser: /assets/img/2024/10base-t1l_converter_1.webp
+description: Converts 10BASE-T to 10BASE-T1L. Powerable over PoE or PoDL and can be a PoDL injector. Theoretically works over 1km.
+image: /img/2024/10base-t1l_converter_1.webp
+tags: [projects]
 ---
 
 [miscboards/wch/adin1100_podl](https://github.com/dragonlock2/miscboards/tree/main/wch/adin1100_podl)\
 [kicadboards/breakouts/adin1100_podl](https://github.com/dragonlock2/kicadboards/tree/main/breakouts/adin1100_podl)
 
-Recently I've been looking into the low-speed Ethernet variants, 10BASE-T1S and 10BASE-T1L. We'll focus on 10BASE-T1L here. It offers 10Mbps full-duplex communication over 1km using a single twisted pair. The standard even supports PoDL which is like PoE but for SPE. Like my [100BASE-T1 Converter](../../../2022/12/100base-t1-converter/) from a while ago, I decided to make a converter to normal Ethernet to start playing with 10BASE-T1L. For fun, I also added PoE and non-standard PoDL.
+Recently I've been looking into the low-speed Ethernet variants, 10BASE-T1S and 10BASE-T1L. We'll focus on 10BASE-T1L here. It offers 10Mbps full-duplex communication over 1km using a single twisted pair. The standard even supports PoDL which is like PoE but for SPE. Like my [100BASE-T1 Converter](/2022/12/100base-t1-converter/) from a while ago, I decided to make a converter to normal Ethernet to start playing with 10BASE-T1L. For fun, I also added PoE and non-standard PoDL.
 
 ## hardware
 
@@ -30,4 +28,4 @@ The firmware side was relatively simple. The bulk of the work was in the bitbang
 
 At the end of the day, the board worked perfectly!
 
-{% include figure image_path="/assets/img/2024/10base-t1l_converter_2.webp" %}
+![](/img/2024/10base-t1l_converter_2.webp)

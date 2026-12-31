@@ -1,22 +1,8 @@
 ---
 title: Word Watch
-date: 2024-6-22 8:00
-categories: projects
-excerpt: Is this art?
-header:
-  teaser: /assets/img/2024/word_watch_1.webp
-
-gallery:
-  - image_path: /assets/img/2024/solder_dispenser_1.jpg
-  - image_path: /assets/img/2024/solder_dispenser_2.jpg
-  - image_path: /assets/img/2024/word_watch_5.webp
-  - image_path: /assets/img/2024/word_watch_6.webp
-
-gallery2:
-  - image_path: /assets/img/2024/word_watch_4.webp
-  - image_path: /assets/img/2024/word_watch_3.webp
-  - image_path: /assets/img/2024/word_watch_2.webp
-  - image_path: /assets/img/2024/word_watch_1.webp
+description: Is this art?
+image: /img/2024/word_watch_1.webp
+tags: [projects]
 ---
 
 [miscboards/microchip/avr/word_watch](https://github.com/dragonlock2/miscboards/tree/main/microchip/avr/word_watch)\
@@ -38,13 +24,16 @@ SIX_AMPM--
 
 ## electrical
 
-The electrical design presented a fun set of challenges, the first of which being minimal sleep current. For accuracy, I had to use an external crystal (~1min/month) or TCXO (~1min/year) which necessitates extra power draw. To my pleasant surprise it only adds ~0.5-1.0uA when used with an ATtiny1616 which meant this project was very possible with parts I had on hand. Unlike my [nRF24 remote](../../../2022/12/nrf24-remote/), this time I realized that I could measure battery voltage by comparing to the internal VREF, further lowering sleep current. During firmware development, I realized that my LED matrix was acting like a solar panel, driving the IO voltage mid-rail (increasing sleep current) so I had to drive them to ground in sleep. One unfortunate thing is that the ATtiny RTC peripheral can't wake the chip slower than 1Hz which increases sleep current slightly. Overall, I was able to get an average ~3.0uA sleep current measured using my cheap multimeter which should result in a ~1.5year sleep battery life.
+The electrical design presented a fun set of challenges, the first of which being minimal sleep current. For accuracy, I had to use an external crystal (~1min/month) or TCXO (~1min/year) which necessitates extra power draw. To my pleasant surprise it only adds ~0.5-1.0uA when used with an ATtiny1616 which meant this project was very possible with parts I had on hand. Unlike my [nRF24 remote](/2022/12/nrf24-remote/), this time I realized that I could measure battery voltage by comparing to the internal VREF, further lowering sleep current. During firmware development, I realized that my LED matrix was acting like a solar panel, driving the IO voltage mid-rail (increasing sleep current) so I had to drive them to ground in sleep. One unfortunate thing is that the ATtiny RTC peripheral can't wake the chip slower than 1Hz which increases sleep current slightly. Overall, I was able to get an average ~3.0uA sleep current measured using my cheap multimeter which should result in a ~1.5year sleep battery life.
 
 I initially wanted to use an accelerometer for shake-to-wake, but to save cost I used a vibration sensor. The SW-18010P was too sensitive and would wake with every slight movement. I went with the SW-18020P which needs a hard shake or tap to wake which I preferred for battery life.
 
 The other challenge was the LED matrix. I heard about Charlieplexing before and after looking into it realized what a genius idea it is. By using the tristate feature of regular GPIO, one can drive `N(N-1)` LEDs with `N` pins. An LED is selected by picking one pin to be positive and one pin to be negative. Notably, this means that only one LED can be on at a time in the worst case. Since it relies on the principal that a forward voltage applied across one LED won't turn on 2+ series LEDs placed in parallel with the first, there are cases where lighting up one LED causes others to be dimly lit which I did witness on one board. Despite the disadvantages, using fewer pins was crucial so I went with it. I initially tried to organize the schematic like how the layout would be done, but later settled on the way the Arduino UNO R4 does it to minimize mistakes. The layout was where it got really interesting and I was heavily inspired by [Willem Pennings'](https://willempennings.nl/clocksquared-mini-a-word-clock-wristwatch/) design. Honestly, it's hard to describe how to do the layout in words. I can best describe it as dedicating a row for each pin and the last column for the last pin. It's easier if you just stare at it for a bit.
 
-{% include gallery %}
+![](/img/2024/solder_dispenser_1.webp)
+![](/img/2024/solder_dispenser_2.webp)
+![](/img/2024/word_watch_5.wwebp)
+![](/img/2024/word_watch_6.wwebp)
 
 ## firmware
 
@@ -60,4 +49,7 @@ The rest of the housing design was relatively straightforward. To reduce light b
 
 Overall the project works great. I do love pink so I made a pink version. However, my clothing style necessitated a black and white version.
 
-{% include gallery id="gallery2" %}
+![](/img/2024/word_watch_4.webp)
+![](/img/2024/word_watch_3.webp)
+![](/img/2024/word_watch_2.webp)
+![](/img/2024/word_watch_1.webp)

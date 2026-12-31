@@ -1,15 +1,13 @@
 ---
 title: Zephyr Rubber Ducky
-date: 2024-8-21
-categories: projects
-excerpt: Inspired by Hak5's design, I wrote a generic Zephyr app with similar core functionality. I even wrote a reverse shell payload to demonstrate.
-header:
-  teaser: /assets/img/2024/rubber_ducky.webp
+description: Inspired by Hak5's design, I wrote a generic Zephyr app with similar core functionality. I even wrote a reverse shell payload to demonstrate.
+image: /img/2024/rubber_ducky.webp
+tags: [projects]
 ---
 
 [zephyrboards/samples/apps/rubberducky](https://github.com/dragonlock2/zephyrboards/tree/main/samples/apps/rubberducky)
 
-After seeing the Hak5 USB Rubber Ducky, I decided to build my own. Conceptually it's quite simple, only needing a microcontroller with USB and an SD card. Honestly, the SD card isn't even necessary. With the creation of [k66f_usbhs](../../../2024/06/k66f_usbhs/), I had a perfect board to test on. Since it's Zephyr, virtually any board should work.
+After seeing the Hak5 USB Rubber Ducky, I decided to build my own. Conceptually it's quite simple, only needing a microcontroller with USB and an SD card. Honestly, the SD card isn't even necessary. With the creation of [k66f_usbhs](/2024/06/k66f_usbhs/), I had a perfect board to test on. Since it's Zephyr, virtually any board should work.
 
 ## Payload API
 

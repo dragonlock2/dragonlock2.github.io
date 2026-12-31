@@ -5,7 +5,7 @@ image: /img/2019/arc-v1.webp
 tags: [projects]
 ---
 
-<sub>Written 8-21-19</sub>
+**Written 8-21-19**
 
 Thinking back to my younger years, it appears that I always had a fascination with high voltage. Because of the incredibly high voltages they could generate, things like stun guns, plasma globes, and Tesla coils were absolutely awe-inspiring. Finding out about arc lighters was equally cool because they could generate around 10kV in the palm of your hand. Of course, that meant I had to figure out how to build one. Either from not wanting to wind my own transformer or always having other stuff to do, I never really got around to it.
 
