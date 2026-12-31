@@ -1,17 +1,11 @@
 ---
 title: Electric Vehicle 2016
-date: 2016-05-22
-categories: projects school scioly
-excerpt: For the SciOly 2016 season, I built an Electric Vehicle and optimized multiple factors to maximize speed while maintaining accuracy.
-header:
-  teaser: /assets/img/2016/electric-vehicle-2016-v3.jpg
-
-gallery:
-  - image_path: /assets/img/2016/electric-vehicle-2016-v3-dust.jpg
-  - image_path: /assets/img/2016/electric-vehicle-2016-v3-dustmask.jpg
+description: For the SciOly 2016 season, I built an Electric Vehicle and optimized multiple factors to maximize speed while maintaining accuracy.
+image: /img/2016/electric-vehicle-2016-v3.webp
+tags: [projects, school, scioly]
 ---
 
-<sub>Written 10-8-19</sub>
+**Written 10-8-19**
 
 Coming in from rotation during the SciOly 2016 season was Electric Vehicle. The task sounded simple enough. Have an electric powered vehicle travel as fast as possible and stop at a certain distance. With relatively little experience around my belt, this project proved a daunting but very rewarding experience.
 
@@ -19,7 +13,7 @@ Coming in from rotation during the SciOly 2016 season was Electric Vehicle. The 
 
 Being the clueless sophomore I was, I started out completely focused on accuracy. I really didn’t know anything about proper mechanical design or what factors to consider. The most precise motor is generally a stepper motor, so I started with that. I threw 4 of them onto an MDF baseplate along with an Arduino Mega and some stepper drivers. Here’s the result:
 
-{% include figure image_path="/assets/img/2016/electric-vehicle-2016-v1.jpg" %}
+![](/img/2016/electric-vehicle-2016-v1.webp)
 
 I remember bringing v1 to Troy to do some testing. It was decently accurate, but far from enough to account for its slowness. Mr. Wahl even commented on how slow it was. It was pretty clear that I needed something much faster.
 
@@ -33,9 +27,8 @@ The electronics were really straightforward. I just used an Arduino Uno to turn 
 
 I don’t really have any photos, but here’s some videos:
 
-{% include video id="ITR-IiqNe1s" provider="youtube" %}
-
-{% include video id="debiO5u6iG4" provider="youtube" %}
+{{< youtube ITR-IiqNe1s >}}
+{{< youtube debiO5u6iG4 >}}
 
 I used v2 at tryouts. One thing I didn’t account for was that the floors in the science building were notoriously dirty. v2 ended up being fast, but not accurate. Still, it was the best of the bunch and got me on the team.
 
@@ -47,7 +40,8 @@ During winter break, I started working on a new vehicle. There were multiple dif
 
 First off, I needed a platform on which I could more easily mount things. Since I eventually wanted to reassemble the RC car, I didn’t want to drill any holes in its base. I saw a lot of people online build their RC cars on top of carbon fiber plates, so I decided to do the same. Not having time to wait for a fine tooth bandsaw blade, I cut up the carbon fiber plate by hand using a Dremel. The resulting dust made quite the mess.
 
-{% include gallery %}
+![](/img/2016/electric-vehicle-2016-v3-dust.webp)
+![](/img/2016/electric-vehicle-2016-v3-dustmask.webp)
 
 I highly recommend not doing what I did. Just use a bandsaw with a vacuum or like a water jet or maybe even a CNC mill. Definitely do not use a Dremel.
 
@@ -104,14 +98,14 @@ Later on I realized that my 1.3s time, which was measured from 0.5m to 8m, appro
 
 Like v2, I also don’t have any pictures of v3. I do have some videos though.
 
-{% include video id="vg660eZj7Og" provider="youtube" %}
+{{< youtube vg660eZj7Og >}}
 
 Brake Testing. I fixed the jumpiness later on.
 
-{% include video id="k00rr5biZ6U" provider="youtube" %}
+{{< youtube k00rr5biZ6U >}}
 
 Regionals at UCI, home to the cleanest floors I’ve ever seen.
 
-{% include video id="DDrTEgOsoa4" provider="youtube" %}
+{{< youtube DDrTEgOsoa4 >}}
 
 My Nationals run, although a bit cut off.

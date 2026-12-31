@@ -13,7 +13,7 @@ cwebp <image>.<ext> -o <image>.webp
 ```
 
 TODO move posts
-TODO paginate at 12 or whatever feels good
+TODO scan for posts nonascii
 
 TODO github actions
 TODO move resume to typst

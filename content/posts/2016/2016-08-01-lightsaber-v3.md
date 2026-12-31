@@ -1,19 +1,11 @@
 ---
 title: Lightsaber v3
-date: 2016-08-01
-categories: projects
-excerpt: The perfect addition to any Star War fan's lightsaber collection. Also one of my favorite projects and it has stayed working for far longer than I expected.
-header:
-  teaser: /assets/img/2016/lightsaber-v3-3.jpg
-
-gallery:
-  - image_path: /assets/img/2016/lightsaber-v3-2.jpg
-  - image_path: /assets/img/2016/lightsaber-v3-3.jpg
-  - image_path: /assets/img/2016/lightsaber-v3-1.jpg
-  - image_path: /assets/img/2016/lightsaber-v3-4.jpg
+description: The perfect addition to any Star War fan's lightsaber collection. Also one of my favorite projects and it has stayed working for far longer than I expected.
+image: /img/2016/lightsaber-v3-3.webp
+tags: [projects]
 ---
 
-<sub>Written 9-29-19</sub>
+**Written 9-29-19**
 
 With a lot of time on my hands during the summer, I decided to build yet another lightsaber. v1 and v2 were great, but they were far cries from the professionally made ones. I wanted one that had a removable blade, kill switch, crystal chamber, multiple sound fonts, accelerometer, etc. What I ended up with did all that and earned its place as one of the coolest things I’ve ever made.
 
@@ -41,10 +33,13 @@ Here’s the [code](https://gist.github.com/dragonlock2/7ee6c91947dae831a22680cf
 
 With the electronics and code done, it was time to stuff everything into the chassis. And by stuff I actually mean it since it was a pretty tight fit. I didn’t really like that the lightsaber wasn’t easily repairable, but I fixed that in v4. I didn’t get any pics during the assembly, but here’s some of the final product.
 
-{% include gallery %}
+![](/img/2016/lightsaber-v3-2.webp)
+![](/img/2016/lightsaber-v3-3.webp)
+![](/img/2016/lightsaber-v3-1.webp)
+![](/img/2016/lightsaber-v3-4.webp)
 
 Here’s an old video of me wielding it. Wow I was young back then.
 
-{% include video id="IzMGCf8xyNc" provider="youtube" %}
+{{< youtube IzMGCf8xyNc >}}
 
 I swear it’s more blue in real life.
