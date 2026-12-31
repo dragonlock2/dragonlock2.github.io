@@ -1,17 +1,11 @@
 ---
 title: CNC Router
-date: 2017-06-01
-categories: projects
-excerpt: Seeing how much a 3D printer revolutionized my engineering, I decided to design and build my own CNC router.
-header:
-  teaser: /assets/img/2017/cnc-v1.jpg
-
-gallery:
-  - image_path: /assets/img/2017/cnc-hardware-2.jpg
-  - image_path: /assets/img/2017/cnc-hardware-1.jpg
+description: Seeing how much a 3D printer revolutionized my engineering, I decided to design and build my own CNC router.
+image: /img/2017/cnc-v1.webp
+tags: [projects]
 ---
 
-<sub>Written 9-2-19</sub>
+**Written 9-2-19**
 
 Seeing how revolutionary buying a 3D printer was to how I engineer, I decided to build a CNC router. I had two weeks between the end of the school year and the beginning of my internship to complete this project, so it was quite the squeeze. Before the end of the school year, I put together a list of parts to buy so I could get started quickly.
 
@@ -21,7 +15,8 @@ I don’t remember every little part that went into the CNC router, but the cons
 
 My budget was around $700, which I did achieve. However, I had to compromise on stiffness by using 3D printed parts. In the future, I’ll replace a lot of the plastic components with aluminum. Still, for a lot of the joints, 3D printed parts proved stiff enough. I designed the CNC router before I learned how to do assemblies in Fusion 360, so there isn’t one file that captures the entire thing. Instead, here’s a pic of when I completed the hardware.
 
-{% include gallery %}
+![](/img/2017/cnc-hardware-2.webp)
+![](/img/2017/cnc-hardware-1.webp)
 
 ## Electronics
 
@@ -37,4 +32,4 @@ To power the CNC router, I used an Arduino Mega version of the popular grbl soft
 
 After two weeks, I had a pretty decent CNC router. It worked really well on wood and plastic, but left something to be desired with aluminum. It probably didn’t help that I was using the cheapest bits I could find on Amazon. Over the course of the rest of the summer, I taught myself CAM using Fusion 360 and upgraded some parts of the CNC router to deal with thermal and stiffness issues. I also added a dust shoe. Overall, a worthy addition to my toolbox.
 
-{% include figure image_path="assets/img/2017/cnc-v1.jpg" %}
+![](/img/2017/cnc-v1.webp)

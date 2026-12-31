@@ -1,24 +1,11 @@
 ---
 title: CalState LA Internship
-date: 2017-07-20
-categories: school
-excerpt: For my summer internship during junior year of high school, I worked at CalState LA designing a low-cost, lightweight robot arm for a teleoperation robot.
-header:
-  teaser: /assets/img/2017/csula-1.jpg
-
-gallery:
-  - image_path: /assets/img/2017/csula-2.jpg
-  - image_path: /assets/img/2017/csula-3.jpg
-  - image_path: /assets/img/2017/csula-4.jpg
-  - image_path: /assets/img/2017/csula-5.jpg
-  - image_path: /assets/img/2017/csula-6.jpg
-  - image_path: /assets/img/2017/csula-7.jpg
-  - image_path: /assets/img/2017/csula-8.jpg
-  - image_path: /assets/img/2017/csula-9.jpg
-  - image_path: /assets/img/2017/csula-1.jpg
+description: For my summer internship during junior year of high school, I worked at CalState LA designing a low-cost, lightweight robot arm for a teleoperation robot.
+image: /img/2017/csula-1.webp
+tags: [school]
 ---
 
-<sub>Written 9-1-19</sub>
+**Written 9-1-19**
 
 As a requirement for the TroyTech program, we had to do an internship during the summer after junior year. I ended up doing my internship at CalState LA with Professor Shen. Among the various tasks he presented me, I chose to work on a low-cost, lightweight robot arm for a teleoperation robot he and a couple students were working on.
 
@@ -52,11 +39,11 @@ Based on my motor choice and the lead acid battery we were using, the gearbox ne
 
 In order to get output from the flexspline, the standard implementation is to use a cup attached to the flexspline. However, this results in a very thick gearbox. Doing more research, I found out about Harmonic Drive’s [pancake gears](https://www.harmonicdrive.net/products/component-sets/pancake/fr-2) which were exceptionally thin. Once I understood the design, I immediately got to trying to get it 3D printed.
 
-{% include figure image_path="/assets/img/2017/csula-mini-cad.jpg" %}
+![](/img/2017/csula-mini-cad.webp)
 
 I somehow didn’t get any close up pictures, but it did work perfectly. Next I moved onto making the 1:900 gearbox, which is where multiple challenges showed up, included gear tooth strength, material stiffness, and noise. I used two 1:30 stages to get the 1:900 gear ratio.
 
-{% include figure image_path="/assets/img/2017/csula-big-cad.jpg" %}
+![](/img/2017/csula-big-cad.webp)
 
 I also somehow didn’t get any close up pictures of this, but after quite a bit of testing and iteration I had a gearbox that I was satisfied with.
 
@@ -66,10 +53,18 @@ To sum it up, after 6 weeks of development, I finally had a 3D printed 1:900 dua
 
 With the general purpose joint done, I got onto assembling a couple of them together into a robot arm. Because of weight, I used 1:50 gearboxes with stepper motors for the wrist joints. I really liked how I routed all of the wiring through the carbon fiber tubes that made up the arms. After designing a couple of mounts, I got to printing and assembly.
 
-{% include gallery %}
+![](/img/2017/csula-2.webp)
+![](/img/2017/csula-3.webp)
+![](/img/2017/csula-4.webp)
+![](/img/2017/csula-5.webp)
+![](/img/2017/csula-6.webp)
+![](/img/2017/csula-7.webp)
+![](/img/2017/csula-8.webp)
+![](/img/2017/csula-9.webp)
+![](/img/2017/csula-1.webp)
 
 Before I knew it, my 8 weeks were up and I had to head back to high school. I only barely finished assembling the arm and the electronics. The code wasn’t even near completion. Still, I left behind enough documentation and files so that other students could pick up the project. In fact, over a year later I found out that they had replicated my robot arm!
 
-{% include figure image_path="/assets/img/2017/csula-repl.jpg" %}
+![](/img/2017/csula-repl.webp)
 
 I didn’t think my arm was particularly well designed, so I was pretty flattered that it was good enough to replicate and continue working on.

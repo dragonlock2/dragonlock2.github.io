@@ -1,28 +1,11 @@
 ---
 title: Salad Tongs
-date: 2017-11-07
-categories: school
-excerpt: Star Wars themed salad tongs I made during IB Design Tech.
-header:
-  teaser: /assets/img/2017/salad-final-2.jpg
-
-gallery:
-  - image_path: /assets/img/2017/salad-card-1.jpg
-  - image_path: /assets/img/2017/salad-card-2.jpg
-  - image_path: /assets/img/2017/salad-card-3.jpg
-  - image_path: /assets/img/2017/salad-card-4.jpg
-  - image_path: /assets/img/2017/salad-card-5.jpg
-  - image_path: /assets/img/2017/salad-card-6.jpg
-  - image_path: /assets/img/2017/salad-card-7.jpg
-  - image_path: /assets/img/2017/salad-card-8.jpg
-
-gallery2:
-  - image_path: /assets/img/2017/salad-final-1.jpg
-  - image_path: /assets/img/2017/salad-final-2.jpg
-  - image_path: /assets/img/2017/salad-final-3.jpg
+description: Star Wars themed salad tongs I made during IB Design Tech.
+image: /img/2017/salad-final-2.webp
+tags: [school]
 ---
 
-<sub>Written 8-29-19</sub>
+**Written 8-29-19**
 
 One of the projects we had to do in IB Design Tech was designing salad tongs. It was a course not only about CAD using SolidWorks, but also the entire design process. Not only was this class super fun and educational, it also formalized the process of designing products. Being mostly self-taught, it’s really nice having a name for a lot of things I do automatically and being shown a couple of details that I never would’ve learned on my own.
 
@@ -34,18 +17,27 @@ First, we defined our problem, salad tongs. Then we did a bunch of research to c
 
 With the design specifications finished, we moved on to cardboard prototypes. We used these prototypes to demonstrate the fulfillment of pretty every specification that wasn’t final material specific. Here’s some pictures of the cardboard prototypes:
 
-{% include gallery %}
+![](/img/2017/salad-card-1.webp)
+![](/img/2017/salad-card-2.webp)
+![](/img/2017/salad-card-3.webp)
+![](/img/2017/salad-card-4.webp)
+![](/img/2017/salad-card-5.webp)
+![](/img/2017/salad-card-6.webp)
+![](/img/2017/salad-card-7.webp)
+![](/img/2017/salad-card-8.webp)
 
 ## Final Design
 
 After we were satisfied with out cardboard prototypes, we moved to SolidWorks to finalize our design for manufacturing with acrylic. I actually used Fusion 360’s sheet metal mode to design the salad tongs then moved them into SolidWorks. I could’ve done it in SolidWorks, but we didn’t have time to learn sheet metal mode formally.
 
-{% include figure image_path="/assets/img/2017/salad-cad.jpg" %}
+![](/img/2017/salad-cad.webp)
 
 Manufacturing was pretty interesting because my design was different from everyone else’s. Not only did it have difficult to plot curves, but it also had engravings for the Star Wars symbols (Rebels and Empire). This necessitated the use of my CNC router to cut out the tongs. I used Fusion 360’s excellent CAM feature to make the tool paths. After a slightly stressful routing process, I sanded and polished every edge. Back at school, I used the heat strips provided to do all the bends.
 
-{% include figure image_path="/assets/img/2017/salad-cam.jpg" %}
+![](/img/2017/salad-cam.webp)
 
 Similarly to the cardboard prototypes, we also had to document how our salad tongs fulfilled every requirement in the design specifications. At the end of the day, I was left with experience in the engineering process and a nice set of salad tongs.
 
-{% include gallery id="gallery2" %}
+![](/img/2017/salad-final-1.webp)
+![](/img/2017/salad-final-2.webp)
+![](/img/2017/salad-final-3.webp)
