@@ -1,14 +1,8 @@
 ---
 title: Playing with 10BASE-T1S and 10BASE-T1L
-date: 2024-8-26
-categories: projects
-excerpt: Designed some boards and wrote an Open Alliance SPI driver to talk to the NCN26010 and ADIN1110 MAC-PHYs.
-header:
-  teaser: /assets/img/2024/playing_with_10base_1.webp
-
-gallery:
-  - image_path: /assets/img/2024/playing_with_10base_2.webp
-  - image_path: /assets/img/2024/playing_with_10base_3.webp
+description: Designed some boards and wrote an Open Alliance SPI driver to talk to the NCN26010 and ADIN1110 MAC-PHYs.
+image: /img/2024/playing_with_10base_1.webp
+tags: [projects]
 ---
 
 [miscboards/nxp/lpc1549_oaspi](https://github.com/dragonlock2/miscboards/tree/main/nxp/lpc1549_oaspi)\
@@ -35,7 +29,8 @@ In terms of performance, the driver works pretty well. Measuring on an oscillosc
 
 In the future, it would be good to buffer the packets going to and coming from TinyUSB. I'm definitely losing some packets if the OS doesn't read fast enough. It would be fun to play with cut-through mode for OASPI, squeezing a TCP/IP stack on, PoDL for 10BASE-T1S, topology discovery, and IEEE 1588 hardware timestamping. For now, this was a successful exploration.
 
-{% include gallery %}
+![](/img/2024/playing_with_10base_2.webp)
+![](/img/2024/playing_with_10base_3.webp)
 
 ## update 1-19-25
 

@@ -1,13 +1,11 @@
 ---
 title: Paper Flashlight
-date: 2009-12-31
-categories: other
-excerpt: Where it all started. How I discovered my passion.
-header:
-  teaser: /assets/img/2009/waterfall-laquinta.jpg
+description: Where it all started. How I discovered my passion.
+image: /img/2009/waterfall-laquinta.webp
+tags: [other]
 ---
 
-<sub>Written 10-9-19</sub>
+**Written 10-9-19**
 
 For as long as I can remember, I’ve been a maker. My parents told me that I started playing with Lego when I was one year old. Whether or not I did anything cool with Lego other than pressing bricks together and pulling them apart is another question entirely. I still remember all the fun I had putting together giant Lego sets during weekends. Then I’d take them apart and not rebuild them. Then I’d build something else with them. Back in elementary school, I always spent my free time in class making random things out of paper. I just liked working with my hands. At home, I was fascinated by chemistry. Every time I saw some chemistry set being sold I had to take a look. I just loved mixing chemicals together and seeing things happen.
 
