@@ -3,8 +3,8 @@
 Themes are downloaded by cloning with `--depth=1` and deleting the `.git` folder. Policy is to use theme options if possible otherwise modify the theme and list changes here.
 
 - [Stack](https://github.com/CaiJimmy/hugo-theme-stack) @ v4.0.4
-    - Added [brand-linkedin.svg](https://tabler.io/icons/icon/brand-linkedin)
-    - Added [mail.svg](https://tabler.io/icons/icon/mail)
+    - Add [brand-linkedin.svg](https://tabler.io/icons/icon/brand-linkedin)
+    - Add [mail.svg](https://tabler.io/icons/icon/mail)
     - Modify `details.html` to disable showing `article-subtitle` in post
     - Modify `layout/article.scss` to remove border next to headings
     - Modify `sidebar.scss` to tweak `site-logo`
@@ -18,3 +18,4 @@ Themes are downloaded by cloning with `--depth=1` and deleting the `.git` folder
     - Modify `layout/article.scss` to tweak image size
     - Modify `general.scss` to disable link hover transition
     - Modify `compact.html` and `details.html` to fix warning
+    - Add `pdf.html` shortcode.
