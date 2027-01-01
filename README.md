@@ -12,7 +12,5 @@ hugo server
 cwebp <image>.<ext> -o <image>.webp
 ```
 
-TODO finish hugo post
-TODO scan for posts nonascii
+TODO change repo name
 TODO github actions
-TODO move resume to typst

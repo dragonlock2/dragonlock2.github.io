@@ -7,7 +7,7 @@ tags: [projects]
 
 **Written 8-27-19**
 
-Continuing my exploration of USB HID, I decided to try my hand at making a controller. I started with implementing a game pad’s HID descriptor and then firing up joy.cpl to test everything. To my delight, the two joysticks and 16 buttons all showed up. With the coding portion looking promising, I proceeded to make the actual controller.
+Continuing my exploration of USB HID, I decided to try my hand at making a controller. I started with implementing a game pad's HID descriptor and then firing up joy.cpl to test everything. To my delight, the two joysticks and 16 buttons all showed up. With the coding portion looking promising, I proceeded to make the actual controller.
 
 ## Assembly
 
@@ -15,7 +15,7 @@ First, I needed to make a CAD model of the remote. As with any mini project, I w
 
 ![](/img/2018/stm32xbox-cad.webp)
 
-Funnily enough, I didn’t take any pictures of me assembling the electronics. The gist of the wiring that went into the controller was gluing the buttons down and soldering wires to every button. After that I sealed everything up with a couple of screws.
+Funnily enough, I didn't take any pictures of me assembling the electronics. The gist of the wiring that went into the controller was gluing the buttons down and soldering wires to every button. After that I sealed everything up with a couple of screws.
 
 ![](/img/2018/stm32xbox-assembled.webp)
 
@@ -23,11 +23,11 @@ Funnily enough, I didn’t take any pictures of me assembling the electronics. T
 
 With the hardware done, it was time to finalize the software. I just took my test code from before and remapped all the GPIO that I used. Using joy.cpl, I made sure all the buttons and joysticks were working properly.
 
-Trying to play Rainbow Six Siege with my new controller, I ran into my first problem. The game would not pick up my controller. I tried Battlefield 4 and had the same issue. Googling it, I found out that the problem was the fact that my controller communicated with the DirectInput API instead of XInput. It turns out that these games I was trying to play didn’t support DirectInput.
+Trying to play Rainbow Six Siege with my new controller, I ran into my first problem. The game would not pick up my controller. I tried Battlefield 4 and had the same issue. Googling it, I found out that the problem was the fact that my controller communicated with the DirectInput API instead of XInput. It turns out that these games I was trying to play didn't support DirectInput.
 
-Doing research on implementing an XInput controller on STM32, I stumbled across nesvera’s STM32-X360-xinput [repository](https://github.com/nesvera/STM32-X360-xinput). His code did literally everything I needed my controller to do and implemented XInput perfectly, so I decided to use it. I did have to download Keil uVision to open the project, but after changing all the GPIO mappings to match my controller, I was set.
+Doing research on implementing an XInput controller on STM32, I stumbled across nesvera's STM32-X360-xinput [repository](https://github.com/nesvera/STM32-X360-xinput). His code did literally everything I needed my controller to do and implemented XInput perfectly, so I decided to use it. I did have to download Keil uVision to open the project, but after changing all the GPIO mappings to match my controller, I was set.
 
-Using [Game Controller Tester](https://www.microsoft.com/en-us/p/game-controller-tester/9nblggh4pnc7), I was delighted to see that everything was finally working. I could finally play R6S and BF4 using a controller. Since I’m a PC gamer, I immediately switched back to my trusty mouse and keyboard.
+Using [Game Controller Tester](https://www.microsoft.com/en-us/p/game-controller-tester/9nblggh4pnc7), I was delighted to see that everything was finally working. I could finally play R6S and BF4 using a controller. Since I'm a PC gamer, I immediately switched back to my trusty mouse and keyboard.
 
 ## Android Gamepad
 
@@ -35,13 +35,13 @@ Inspired by all the Android gamepad controllers out there, I decided to make my 
 
 ![](/img/2018/stm32xbox-gs4-cad.webp)
 
-If I remember correctly, Retroarch has native support for the Xbox 360 controller, but games like Modern Combat 5 don’t so I used Tincore Keymapper to help with that.
+If I remember correctly, Retroarch has native support for the Xbox 360 controller, but games like Modern Combat 5 don't so I used Tincore Keymapper to help with that.
 
 ![](/img/2018/stm32xbox-gs4-front.webp)
 ![](/img/2018/stm32xbox-gs4-back.webp)
 ![](/img/2018/stm32xbox-gs4-held.webp)
 
-All in all, this was a really fun and cute little project. I’m not much of a console player, so I’ve pretty much used this controller exclusively for retro gaming.
+All in all, this was a really fun and cute little project. I'm not much of a console player, so I've pretty much used this controller exclusively for retro gaming.
 
 ### Sources
 

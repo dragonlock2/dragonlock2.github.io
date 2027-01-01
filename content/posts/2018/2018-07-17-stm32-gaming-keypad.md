@@ -7,15 +7,15 @@ tags: [projects]
 
 **Written 8-28-19**
 
-Since I recently found out about the STM32 Blue Pill board, I saw it as the perfect opportunity to dive right into learning ARM. The STM32 Blue Pill board costs only about $2 on eBay and boasts a number of advantages over standard Arduino boards. The one thing I was always interested in was building a gaming keypad. Of course, I could’ve just used an Arduino Leonardo or a Teensy, but then I wouldn’t really be learning anything and it’d cost more.
+Since I recently found out about the STM32 Blue Pill board, I saw it as the perfect opportunity to dive right into learning ARM. The STM32 Blue Pill board costs only about $2 on eBay and boasts a number of advantages over standard Arduino boards. The one thing I was always interested in was building a gaming keypad. Of course, I could've just used an Arduino Leonardo or a Teensy, but then I wouldn't really be learning anything and it'd cost more.
 
 After doing some research, I came across this [website](https://notes.iopush.net/stm32-custom-usb-hid-step-by-step-2/) which was invaluable in getting started with using the STM32 as a HID device. The gist is you send reports that contain your input data in the format specified by your device descriptor. With the basics down, I got to designing the keypad.
 
 ## Hardware
 
-During the school year, I found out that Arrow was selling Cherry MX switches for $0.22 each. I immediately snatched up 25 Cherry MX Greens for myself. Unfortunately, they’ve since gone way up in price, at least for small quantities.
+During the school year, I found out that Arrow was selling Cherry MX switches for $0.22 each. I immediately snatched up 25 Cherry MX Greens for myself. Unfortunately, they've since gone way up in price, at least for small quantities.
 
-First, I used EasyEDA to design a board that could hold all the switches. Since I just needed a plate to add rigidity and hold switches in place, I didn’t add any traces.
+First, I used EasyEDA to design a board that could hold all the switches. Since I just needed a plate to add rigidity and hold switches in place, I didn't add any traces.
 
 ![](/img/2018/stm32keypad-pcb.webp)
 
@@ -23,7 +23,7 @@ Then I launched Fusion 360 and modeled a case for the board.
 
 ![](/img/2018/stm32keypad-cad.webp)
 
-Next I looked into making keycaps. Due to the tight spacing I used to fit 24 switches onto the limited size of my FR4, it wasn’t compatible with standard keycaps. Trying some caps on Thingiverse, I found one that had a good fit and was relatively easy to bring into Fusion 360 and modify.
+Next I looked into making keycaps. Due to the tight spacing I used to fit 24 switches onto the limited size of my FR4, it wasn't compatible with standard keycaps. Trying some caps on Thingiverse, I found one that had a good fit and was relatively easy to bring into Fusion 360 and modify.
 
 ![](/img/2018/stm32keypad-cap.webp)
 
@@ -90,7 +90,7 @@ After finishing the hardware, I got onto writing the code. I started by making a
 // 95 bytes
 ```
 
-After that I wrote the structs for the reports and the code to handle each switch’s keypress. Here’s my [code](https://gist.github.com/dragonlock2/ae8e986bfac5201c19ba32f75179c6cb). I don’t like the large, repetitive switch case statement, but it’s what I came up with at the time and is pretty user friendly. It’s currently setup to play Destiny 2.
+After that I wrote the structs for the reports and the code to handle each switch's keypress. Here's my [code](https://gist.github.com/dragonlock2/ae8e986bfac5201c19ba32f75179c6cb). I don't like the large, repetitive switch case statement, but it's what I came up with at the time and is pretty user friendly. It's currently setup to play Destiny 2.
 
 ### Sources: (Check these out!)
 

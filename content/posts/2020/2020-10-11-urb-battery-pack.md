@@ -7,7 +7,7 @@ tags: [projects, school]
 
 Note Autonomous Underwater Vehicles at Berkeley (AUVs) has been renamed Underwater Robotics at Berkeley (UR@B). Does this cause confusion? Yes. Did we do it to better reflect the changing goals of the team? Yes.
 
-Way back in March after heading home because of the pandemic, I immediately got to work on my projects. After doing power requirement planning to specify a battery for the Robosub, I realized that the Blue Robotics battery is just about right. However, it costs $300. As far as considering development costs go, it’s perfectly worth it, but given we are a new team with little funding (@Berkeley pls give us more funding) I decided to go the DIY route which ended up having more capacity and only cost $120.
+Way back in March after heading home because of the pandemic, I immediately got to work on my projects. After doing power requirement planning to specify a battery for the Robosub, I realized that the Blue Robotics battery is just about right. However, it costs $300. As far as considering development costs go, it's perfectly worth it, but given we are a new team with little funding (@Berkeley pls give us more funding) I decided to go the DIY route which ended up having more capacity and only cost $120.
 
 Incoming collage of assembly pics. Man this thing took quite awhile to build.
 

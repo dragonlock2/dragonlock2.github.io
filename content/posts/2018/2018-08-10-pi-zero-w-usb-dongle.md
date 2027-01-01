@@ -7,9 +7,9 @@ tags: [projects]
 
 **Written 8-27-19**
 
-Among all the really cool things that a Pi Zero W can do is turning into a USB dongle. Power is provided over USB and the Pi shares your computer’s internet connection. All the power, convenience, and GPIO of a Raspberry Pi in a little USB stick.
+Among all the really cool things that a Pi Zero W can do is turning into a USB dongle. Power is provided over USB and the Pi shares your computer's internet connection. All the power, convenience, and GPIO of a Raspberry Pi in a little USB stick.
 
-The software setup of enabling USB dongle mode on a Pi is pretty trivial, but I’ll give all the steps I took to get the Pi up and running.
+The software setup of enabling USB dongle mode on a Pi is pretty trivial, but I'll give all the steps I took to get the Pi up and running.
 
 - Install the latest version of Raspbian (I use Etcher)
 - Enable SSH (`touch ssh` in the boot directory)
@@ -22,7 +22,7 @@ The software setup of enabling USB dongle mode on a Pi is pretty trivial, but I�
 - Install Vim
 - `sudo apt update && sudo apt upgrade`
 
-In order to do that last command you’ll need to share your internet connection with the Pi. I recommend checking out this [site](http://www.circuitbasics.com/raspberry-pi-zero-ethernet-gadget/) for more info. If you’re on Windows and internet sharing isn’t working, bridging the ethernet connections is inconvenient but usable. MacOS is much simpler, just enable one setting.
+In order to do that last command you'll need to share your internet connection with the Pi. I recommend checking out this [site](http://www.circuitbasics.com/raspberry-pi-zero-ethernet-gadget/) for more info. If you're on Windows and internet sharing isn't working, bridging the ethernet connections is inconvenient but usable. MacOS is much simpler, just enable one setting.
 
 With the software set up, I proceeded to work on a case. Firing up Fusion 360, I got to modeling.
 

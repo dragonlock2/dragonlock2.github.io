@@ -13,9 +13,9 @@ Among the many projects for the Pi Zero is a handheld retro gaming console. It w
 
 After printing the parts out, I got to the electronics. I started with soldering the buttons onto some perfboard and drilling the right holes to fit into my design. Then I built a little low battery circuit which if I remember correctly used a couple of transistors. After that I glued the speaker in place along with the Pi Zero, LCD, and battery. Then I soldered wires from each button to the Pi, following the wiring diagram of the PiGRRL Zero.
 
-One issue I ran into was the fact that I didn’t have a 5v boost circuit to power the Pi off a Li-ion. Since I didn’t really have time to wait for the part to come in, I decided to try powering the Pi’s 5v line directly off the Li-ion. To my surprise, it actually worked perfectly. The USB flash drive, keyboard, mouse, and LCD all worked just fine. While my method is usable, I would definitely just buy a boost circuit in the future to be sure of the long term reliability.
+One issue I ran into was the fact that I didn't have a 5v boost circuit to power the Pi off a Li-ion. Since I didn't really have time to wait for the part to come in, I decided to try powering the Pi's 5v line directly off the Li-ion. To my surprise, it actually worked perfectly. The USB flash drive, keyboard, mouse, and LCD all worked just fine. While my method is usable, I would definitely just buy a boost circuit in the future to be sure of the long term reliability.
 
-Finally, I installed the software which was a really straightforward process. I just followed the instructions on [Adafruit’s PiGRRL Zero](https://learn.adafruit.com/pigrrl-zero/overview). Audio isn’t enabled by default, so I followed [Adafruit’s Pi Zero PWM Audio](https://learn.adafruit.com/adding-basic-audio-ouput-to-raspberry-pi-zero/pi-zero-pwm-audio) instructions.
+Finally, I installed the software which was a really straightforward process. I just followed the instructions on [Adafruit's PiGRRL Zero](https://learn.adafruit.com/pigrrl-zero/overview). Audio isn't enabled by default, so I followed [Adafruit's Pi Zero PWM Audio](https://learn.adafruit.com/adding-basic-audio-ouput-to-raspberry-pi-zero/pi-zero-pwm-audio) instructions.
 
 ![](/img/2018/pi0gameboy-2.webp)
 ![](/img/2018/pi0gameboy-3.webp)

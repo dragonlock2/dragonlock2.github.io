@@ -5,41 +5,41 @@ image: /img/2019/wp_test.webp
 tags: [how-to, projects]
 ---
 
-Getting started with hosting your own website has really never been easier. However, while getting started is just a few commands away, getting something like WordPress up and running at full functionality can seem like a daunting task. When I set up my web server, I came across so many little hiccups and it felt like there was always something else to consider. Security was my main concern, but so was speed and SEO optimization. After all that I could finally focus on making content. This post will be my attempt at a comprehensive how-to combining all the things I’ve learned along the way on setting up my very own WordPress site from scratch.
+Getting started with hosting your own website has really never been easier. However, while getting started is just a few commands away, getting something like WordPress up and running at full functionality can seem like a daunting task. When I set up my web server, I came across so many little hiccups and it felt like there was always something else to consider. Security was my main concern, but so was speed and SEO optimization. After all that I could finally focus on making content. This post will be my attempt at a comprehensive how-to combining all the things I've learned along the way on setting up my very own WordPress site from scratch.
 
 ## Getting Your Own Domain
 
-There’s really no shortage of different domain registrars out there to buy a domain from, but in the end I decided to use [Google Domains](https://domains.google) because it has the cleanest user experience, very competitive pricing, and doesn’t try to sell you anything more than just a domain. For someone who is just starting out making a website and doesn’t need any extra functionality, it’s an excellent choice. As of the time of writing, I own both [matthewlamtran.com](https://matthewlamtran.com) and [matthewtran.dev](https://matthewtran.dev) and it only costs $12 a year for each domain. I’m sure there are better choices out there, but this is the one I’m sticking with. Also, make sure you turn on auto-pay or remember to pay the annual fee because your domain can go up for sale again, where it will likely get picked up by someone else.
+There's really no shortage of different domain registrars out there to buy a domain from, but in the end I decided to use [Google Domains](https://domains.google) because it has the cleanest user experience, very competitive pricing, and doesn't try to sell you anything more than just a domain. For someone who is just starting out making a website and doesn't need any extra functionality, it's an excellent choice. As of the time of writing, I own both [matthewlamtran.com](https://matthewlamtran.com) and [matthewtran.dev](https://matthewtran.dev) and it only costs $12 a year for each domain. I'm sure there are better choices out there, but this is the one I'm sticking with. Also, make sure you turn on auto-pay or remember to pay the annual fee because your domain can go up for sale again, where it will likely get picked up by someone else.
 
-If you don’t want to buy a domain yet, there are free DNS services out there, like [dynu.com](https://www.dynu.com), where you can get a free domain that looks something like `<your name>.<free dns provider>.com`. I don’t use it anymore, but to each their own.
+If you don't want to buy a domain yet, there are free DNS services out there, like [dynu.com](https://www.dynu.com), where you can get a free domain that looks something like `<your name>.<free dns provider>.com`. I don't use it anymore, but to each their own.
 
 ## Self-Hosting vs. Using a Hosting Service
 
-When I first bought [matthewlamtran.com](https://matthewlamtran.com) over a year ago, I had to choose between hosting a website myself or using one of a seemingly limitless number of hosting services. Since I was just getting started with making my own website and didn’t expect very much traffic, if any at all, I decided to host my website on a Raspberry Pi at home. Some of the benefits of hosting at home are total control over your own server, lower costs, and a greater understanding of the internal workings of a web server. However, it also makes you responsible for the security and maintenance and there’s no customer support to call if something goes wrong.
+When I first bought [matthewlamtran.com](https://matthewlamtran.com) over a year ago, I had to choose between hosting a website myself or using one of a seemingly limitless number of hosting services. Since I was just getting started with making my own website and didn't expect very much traffic, if any at all, I decided to host my website on a Raspberry Pi at home. Some of the benefits of hosting at home are total control over your own server, lower costs, and a greater understanding of the internal workings of a web server. However, it also makes you responsible for the security and maintenance and there's no customer support to call if something goes wrong.
 
-However, as my website grows, I will likely switch over to a hosting service because I will become limited by the internet speeds available at my home (I’m looking at you Charter Spectrum with those low upload speeds) and also by the scalability of my server. Electricity costs also become a concern as server load increases. For now and for the foreseeable future though, I’m sticking to running my own server. If you want to use a hosting service, you should still continue reading because you can still learn a thing or two from my experience.
+However, as my website grows, I will likely switch over to a hosting service because I will become limited by the internet speeds available at my home (I'm looking at you Charter Spectrum with those low upload speeds) and also by the scalability of my server. Electricity costs also become a concern as server load increases. For now and for the foreseeable future though, I'm sticking to running my own server. If you want to use a hosting service, you should still continue reading because you can still learn a thing or two from my experience.
 
 ## Redirecting a Domain Name to Your Own IP Address
 
-Underneath the pretty website names you type into your browser is the Domain Name Service (DNS). It matches every domain name to an IP address, which in turn locates the web server in cyberspace. There’s also two different address types: IPv4 and IPv6. IPv6 is needed because, in our growing digital age, we will eventually run out of IPv4 addresses. For now, I’ll just cover IPv4, but the instructions should be applicable to IPv6 if necessary.
+Underneath the pretty website names you type into your browser is the Domain Name Service (DNS). It matches every domain name to an IP address, which in turn locates the web server in cyberspace. There's also two different address types: IPv4 and IPv6. IPv6 is needed because, in our growing digital age, we will eventually run out of IPv4 addresses. For now, I'll just cover IPv4, but the instructions should be applicable to IPv6 if necessary.
 
 First, go to a website like [whatismyip.com](https://www.whatismyip.com) while on a device using the same internet that your server will be on. Record the IP address.
 
-Now login to the domain registrar where you bought your domain, or the free DNS service if you’re using that. I’m using Google Domains, but these instructions should be applicable to other registrars.
+Now login to the domain registrar where you bought your domain, or the free DNS service if you're using that. I'm using Google Domains, but these instructions should be applicable to other registrars.
 
 ![](/img/2019/googledomains_1.webp)
 
-Click on “Manage”.
+Click on "Manage".
 
 ![](/img/2019/googledomains_2.webp)
 
-Click on “DNS”.
+Click on "DNS".
 
 ![](/img/2019/googledomains_3.webp)
 
-Finally scroll all the way down and add two entries to “Custom resource records.” Replace the IP address with your own recorded IP address.
+Finally scroll all the way down and add two entries to "Custom resource records." Replace the IP address with your own recorded IP address.
 
-DNS records take some time to update, around 20 minutes for Google Domains. To check if the DNS is updated, try the following command in your terminal (“-n” instead of “-c” for Windows):
+DNS records take some time to update, around 20 minutes for Google Domains. To check if the DNS is updated, try the following command in your terminal ("-n" instead of "-c" for Windows):
 
 ```bash
 ping -c 5 <domain name>
@@ -47,17 +47,17 @@ ping -c 5 <domain name>
 
 If it all works out, you should see your IP address from earlier!
 
-If your Internet Service Provider (ISP) doesn’t have a static IP option, which is pretty much most residential internet plans, then this IP address will change every once in a while, in which case you’ll need to repeat the redirect process again. Pretty much the only ISP available in my area is Charter Spectrum, whose business and static IP options are unreasonably expensive for now, so I’m sticking to manually updating the DNS records for now. Luckily, my IP address pretty much only changes once a year, so I’m good. If you want to look into it, there’s dynamic DNS services out there that will do the updates and stuff for you. Now onto the actual web server setup part!
+If your Internet Service Provider (ISP) doesn't have a static IP option, which is pretty much most residential internet plans, then this IP address will change every once in a while, in which case you'll need to repeat the redirect process again. Pretty much the only ISP available in my area is Charter Spectrum, whose business and static IP options are unreasonably expensive for now, so I'm sticking to manually updating the DNS records for now. Luckily, my IP address pretty much only changes once a year, so I'm good. If you want to look into it, there's dynamic DNS services out there that will do the updates and stuff for you. Now onto the actual web server setup part!
 
-## What You’ll Need
+## What You'll Need
 
-- computer that you can leave on 24/7 (I recommend a Raspberry Pi if you’re just starting out)
+- computer that you can leave on 24/7 (I recommend a Raspberry Pi if you're just starting out)
 - microSD card or USB flash drive for installing the OS
-- an ethernet cable (I don’t recommend using WiFi because of reliability and speed)
+- an ethernet cable (I don't recommend using WiFi because of reliability and speed)
 
 ## Installing the OS
 
-Linux powers a surprisingly large part of the internet. Generally speaking, it’s faster, more secure, and ultimately easier to use. Even more, most distros are completely free and open-source. It was a pretty easy choice going with Linux, but since I am admittedly still pretty new to the world of Linux distros, I picked the most familiar distro, Ubuntu Server. They also have a version for the Raspberry Pi, so if you ever want to upgrade your server to a full size PC or something, it should be a relatively simple transition.
+Linux powers a surprisingly large part of the internet. Generally speaking, it's faster, more secure, and ultimately easier to use. Even more, most distros are completely free and open-source. It was a pretty easy choice going with Linux, but since I am admittedly still pretty new to the world of Linux distros, I picked the most familiar distro, Ubuntu Server. They also have a version for the Raspberry Pi, so if you ever want to upgrade your server to a full size PC or something, it should be a relatively simple transition.
 
 The process of installing an OS on the Raspberry Pi has been done to death, but it basically involves downloading the OS from the website, flashing it to a microSD card using something like [Etcher](https://www.balena.io/etcher/), and then finally plugging it into the Pi.
 
@@ -65,7 +65,7 @@ Installing Ubuntu Server onto a normal PC is pretty similar, but instead flashin
 
 ## Initial Setup
 
-Now plug in your server and connect the ethernet cable from your server to your router. It’s possible to then figure out the IP using nmap (`sudo nmap -sP 192.168.0.1/24` on MacOS) to SSH into it, but out of convenience I just hooked up a monitor and keyboard to my server and logged in with the default username and password (both “ubuntu”).
+Now plug in your server and connect the ethernet cable from your server to your router. It's possible to then figure out the IP using nmap (`sudo nmap -sP 192.168.0.1/24` on MacOS) to SSH into it, but out of convenience I just hooked up a monitor and keyboard to my server and logged in with the default username and password (both "ubuntu").
 
 I cannot stress enough the importance of having a strong password for everything, especially when setting up a web server. To change your password, run the following:
 
@@ -79,7 +79,7 @@ Now we need to update everything so run:
 sudo apt update && sudo apt upgrade
 ```
 
-`update` updates the list of packages and their versions while `upgrade` does the actual upgrading of the packages to their latest versions. Ubuntu Server does this update process automatically, but it doesn’t hurt to check every once in awhile.
+`update` updates the list of packages and their versions while `upgrade` does the actual upgrading of the packages to their latest versions. Ubuntu Server does this update process automatically, but it doesn't hurt to check every once in awhile.
 
 SSH should be enabled by default, but just in case, run:
 
@@ -87,24 +87,24 @@ SSH should be enabled by default, but just in case, run:
 sudo apt install openssh-server
 ```
 
-I usually install a text editor at this point, which in my case is vim. You can use nano, but I think it’s worth it to learn vim.
+I usually install a text editor at this point, which in my case is vim. You can use nano, but I think it's worth it to learn vim.
 
 ```bash
 sudo apt install vim
 ```
 
-For future reference, I tend to run a lot of commands from the home directory. I will assume you have basic knowledge of vim. All you really need to know is press esc then type `wq` to save and quit and also press i to enter typing mode. I’ll also assume you know how to use `cd` to change directories and all that. The basics of getting around a terminal really.
+For future reference, I tend to run a lot of commands from the home directory. I will assume you have basic knowledge of vim. All you really need to know is press esc then type `wq` to save and quit and also press i to enter typing mode. I'll also assume you know how to use `cd` to change directories and all that. The basics of getting around a terminal really.
 
 ### Setting Up a Static IP
 
-Just like how your external IP address changes, every device on your local network’s internal IP address can change too. First, we’ll setup a static IP on your server. Run the following:
+Just like how your external IP address changes, every device on your local network's internal IP address can change too. First, we'll setup a static IP on your server. Run the following:
 
 ```bash
 cd /etc/netplan
 ls
 ```
 
-There should be a .yaml file in the directory. We’re going to edit it.
+There should be a .yaml file in the directory. We're going to edit it.
 
 ```bash
 vim <file name>.yaml
@@ -134,15 +134,15 @@ network:
                 addresses: [8.8.8.8,8.8.4.4]
 ```
 
-Keep in mind that what you put under “addresses” and “gateway4” can change slightly depending on your network, but running “ifconfig” can help you figure out what the right values are. The last 3 digits of the address in “addresses” (the \*\*\*), can be pretty much whatever you want up to 255. For more details check [here](https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux). Now run:
+Keep in mind that what you put under "addresses" and "gateway4" can change slightly depending on your network, but running "ifconfig" can help you figure out what the right values are. The last 3 digits of the address in "addresses" (the \*\*\*), can be pretty much whatever you want up to 255. For more details check [here](https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux). Now run:
 
 ```bash
 sudo netplan apply
 ```
 
-Now we need to head over to your router’s admin page, usually located at something like 192.168.0.1. Every router is a little different but the gist is that we’re going to assign the MAC address of our server’s ethernet to the specific IP address we listed under “addresses,” without the /24.
+Now we need to head over to your router's admin page, usually located at something like 192.168.0.1. Every router is a little different but the gist is that we're going to assign the MAC address of our server's ethernet to the specific IP address we listed under "addresses," without the /24.
 
-At this point I like to run a good old `sudo reboot`, disconnect the monitor and keyboard, and head over to my laptop to complete the rest of the setup process. Congrats, your server is headless! To login to your server you can SSH into it (you might need to install a SSH client like Putty if you’re on Windows).
+At this point I like to run a good old `sudo reboot`, disconnect the monitor and keyboard, and head over to my laptop to complete the rest of the setup process. Congrats, your server is headless! To login to your server you can SSH into it (you might need to install a SSH client like Putty if you're on Windows).
 
 ```bash
 ssh ubuntu@<ip address>
@@ -150,7 +150,7 @@ ssh ubuntu@<ip address>
 
 ## Installing the LEMP Stack
 
-The LEMP stack consists of Linux, Nginx, MySQL, and PHP. It’s the backbone of pretty much any web server. You’ll hear a lot about LAMP, which is similar, but uses Apache instead of Nginx. For it’s speed and recency, I’ve found Nginx to be a better choice for my use case and this tutorial will reflect that. One thing to keep in mind about Nginx is that most tutorials out there assume you use Apache, so just add Nginx to your search query and you’ll be good.
+The LEMP stack consists of Linux, Nginx, MySQL, and PHP. It's the backbone of pretty much any web server. You'll hear a lot about LAMP, which is similar, but uses Apache instead of Nginx. For it's speed and recency, I've found Nginx to be a better choice for my use case and this tutorial will reflect that. One thing to keep in mind about Nginx is that most tutorials out there assume you use Apache, so just add Nginx to your search query and you'll be good.
 
 ### Installing Nginx
 
@@ -166,7 +166,7 @@ sudo ufw enable #this might warn about disrupting ssh, but it's fine
 sudo ufw status
 ```
 
-You’ll probably want Nginx to start up whenever your server restarts.
+You'll probably want Nginx to start up whenever your server restarts.
 
 ```bash
 sudo systemctl enable nginx
@@ -174,21 +174,21 @@ sudo systemctl enable nginx
 
 ![](/img/2019/nginx_default.webp)
 
-Now’s a good time to test your Nginx installation. Head over to a web browser and type in your server’s IP address (the one you use for SSH). If you see something like the right image, you’re good!
+Now's a good time to test your Nginx installation. Head over to a web browser and type in your server's IP address (the one you use for SSH). If you see something like the right image, you're good!
 
-Now’s also a good time to port forward web requests from the outside world to your server. If you’ve ever setup a Minecraft server, then this should be easy. If not, Googling your router’s model plus “port forward” should lead you in the right direction. You’ll want to forward requests from port 80 (HTTP) and port 443 (HTTPS) to your server’s internal IP address. When that’s done try typing in your domain name to your browser and you should see the same page as before!
+Now's also a good time to port forward web requests from the outside world to your server. If you've ever setup a Minecraft server, then this should be easy. If not, Googling your router's model plus "port forward" should lead you in the right direction. You'll want to forward requests from port 80 (HTTP) and port 443 (HTTPS) to your server's internal IP address. When that's done try typing in your domain name to your browser and you should see the same page as before!
 
 #### Setting Up Server Blocks
 
-Currently Nginx is routing every request to the default server block, whose files are stored in `/var/www/html`. However it’s good practice to setup a server block for each website you’re hosting (even if it’s only one). For example, the files for my server are stored in `/var/www/matthewtran.dev/html`. What’s super cool is that this allows you to host multiple websites on the same server (although you might not want to for security reasons, but it depends). To make things easier to read I’m going to use **matthewtran.dev** as the domain for my examples, but be sure to change **matthewtran.dev** to whatever your domain is when you do this.
+Currently Nginx is routing every request to the default server block, whose files are stored in `/var/www/html`. However it's good practice to setup a server block for each website you're hosting (even if it's only one). For example, the files for my server are stored in `/var/www/matthewtran.dev/html`. What's super cool is that this allows you to host multiple websites on the same server (although you might not want to for security reasons, but it depends). To make things easier to read I'm going to use **matthewtran.dev** as the domain for my examples, but be sure to change **matthewtran.dev** to whatever your domain is when you do this.
 
-First, Nginx uses the user “www-data” when interacting with the files on your website. In order to avoid file permission errors later with WordPress, we’ll add “ubuntu” to the same user group as “www-data”.
+First, Nginx uses the user "www-data" when interacting with the files on your website. In order to avoid file permission errors later with WordPress, we'll add "ubuntu" to the same user group as "www-data".
 
 ```bash
 sudo usermod -a -G www-data ubuntu
 ```
 
-Now let’s make the appropriate directories and assign proper permissions.
+Now let's make the appropriate directories and assign proper permissions.
 
 ```bash
 sudo mkdir -p /var/www/matthewtran.dev/html
@@ -201,7 +201,7 @@ I generally like to remove the default html folder at this point.
 sudo rm -r /var/www/html
 ```
 
-For testing let’s create a file named index.html inside this new html folder. You can pretty much put any old html code. Here’s literally what I put:
+For testing let's create a file named index.html inside this new html folder. You can pretty much put any old html code. Here's literally what I put:
 
 ```
 Welcome to matthewtran.dev!
@@ -213,7 +213,7 @@ Now we need to tell Nginx about this new server block we made.
 cd /etc/nginx/sites-available
 ```
 
-Add the following to a new file named “matthewtran.dev”
+Add the following to a new file named "matthewtran.dev"
 
 ```bash
 server {
@@ -243,7 +243,7 @@ I also like to unlink the default enabled site at this point.
 sudo rm /etc/nginx/sites-enabled/default
 ```
 
-If you’re going to add more sites, it’s also a good idea to uncomment this line in /etc/nginx/nginx.conf.
+If you're going to add more sites, it's also a good idea to uncomment this line in /etc/nginx/nginx.conf.
 
 ```bash
 server_names_hash_bucket_size 64; #uncomment this one
@@ -258,14 +258,14 @@ sudo systemctl restart nginx
 
 #### Enabling HTTPS!
 
-Enabling HTTPS on your website is an incredibly important step. Luckily, it’s pretty easy to do (and free).
+Enabling HTTPS on your website is an incredibly important step. Luckily, it's pretty easy to do (and free).
 
 ```bash
 sudo apt install python-certbot-nginx
 sudo certbot --nginx -d matthewtran.dev -d www.matthewtran.dev
 ```
 
-Again, make sure to change **matthewtran.dev** to your domain name. You’ll need to enter your email, which Let’s Encrypt uses to tell you if your certificates are about to expire, in which case you’ll need to use a good old `sudo certbot renew`. We can also make that happen automatically.
+Again, make sure to change **matthewtran.dev** to your domain name. You'll need to enter your email, which Let's Encrypt uses to tell you if your certificates are about to expire, in which case you'll need to use a good old `sudo certbot renew`. We can also make that happen automatically.
 
 ```bash
 sudo crontab -e
@@ -277,7 +277,7 @@ Add this line to the bottom.
 0 12 * * * /usr/bin/certbot renew --quiet
 ```
 
-Now head over to your web browser and head to your domain. You should see that it’s now secured using HTTPS!
+Now head over to your web browser and head to your domain. You should see that it's now secured using HTTPS!
 
 ### Installing MySQL
 
@@ -286,7 +286,7 @@ sudo apt install mysql-server
 sudo mysql_secure_installation
 ```
 
-You’ll be asked to set a new set a password for a root user. There’s a bunch of questions after that I just said yes to because it’ll increase security. Now we need to allow logging in to the root user using a password.
+You'll be asked to set a new set a password for a root user. There's a bunch of questions after that I just said yes to because it'll increase security. Now we need to allow logging in to the root user using a password.
 
 ```bash
 sudo mysql
@@ -300,7 +300,7 @@ mysql> exit
 
 Now if you try `sudo mysql`, it should deny you, but try `mysql -u root -p` and you should be able to login.
 
-Aside: After all this setup, I’ve realized that I didn’t actually need to enable logging into root and disabling logging into root from phpMyAdmin later. Using SQL commands, I can grant the appropriate permissions for the user that has access to my WordPress database as well as not giving all the permissions to the phpMyAdmin user. This way, even if someone hacks into my phpMyAdmin, they can’t login into any account that has a dangerous level of permissions. You know, I’ll go do that right now.
+Aside: After all this setup, I've realized that I didn't actually need to enable logging into root and disabling logging into root from phpMyAdmin later. Using SQL commands, I can grant the appropriate permissions for the user that has access to my WordPress database as well as not giving all the permissions to the phpMyAdmin user. This way, even if someone hacks into my phpMyAdmin, they can't login into any account that has a dangerous level of permissions. You know, I'll go do that right now.
 
 ### Installing PHP
 
@@ -308,7 +308,7 @@ Aside: After all this setup, I’ve realized that I didn’t actually need to en
 sudo apt install php-fpm php-mysql
 ```
 
-Now we need to tell Nginx to use PHP, so head over to your website config file in `/etc/nginx/sites-available`. Update it to look something like this (you’ll notice a bunch of extra lines that relate to HTTPS but don’t worry about those):
+Now we need to tell Nginx to use PHP, so head over to your website config file in `/etc/nginx/sites-available`. Update it to look something like this (you'll notice a bunch of extra lines that relate to HTTPS but don't worry about those):
 
 ```bash
 server {
@@ -337,7 +337,7 @@ server {
 
 Like before, restart nginx using `sudo nginx -t` and `sudo systemctl restart nginx`.
 
-Now head over to your website’s html folder (the one with index.html in it) and make a new file called info.php and write this in it:
+Now head over to your website's html folder (the one with index.html in it) and make a new file called info.php and write this in it:
 
 ```php
 <?php
@@ -348,9 +348,9 @@ Now if you go to `<your domain name>/info.php`, you should see a page that looks
 
 ![](/img/2019/phpinfo.webp)
 
-If everything’s working, it’s a good idea to remove info.php because it tells a would be hacker a lot about your website, which could be used to exploit security vulnerabilities.
+If everything's working, it's a good idea to remove info.php because it tells a would be hacker a lot about your website, which could be used to exploit security vulnerabilities.
 
-Congrats! You’ve installed a full LEMP stack!
+Congrats! You've installed a full LEMP stack!
 
 ## Installing phpMyAdmin
 
@@ -358,45 +358,45 @@ Congrats! You’ve installed a full LEMP stack!
 sudo apt install phpmyadmin
 ```
 
-The installation will tell you to choose between Apache and something else, but just press tab then enter to skip that. You also need to make a password for an account with username “phpmyadmin”. Use default settings for any other questions.
+The installation will tell you to choose between Apache and something else, but just press tab then enter to skip that. You also need to make a password for an account with username "phpmyadmin". Use default settings for any other questions.
 
 ```bash
 sudo ln -s /usr/share/phpmyadmin /var/www/matthewtran.dev/html/<str>
 ```
 
-A lot of bots and hackers like to scan websites to see if phpMyAdmin is installed, after which they may perform a brute force attack on the login. Let’s make it harder for them by putting something random in place of `<str>`. Some people (i.e. younger me) tend to just put “phpMyAdmin”. Don’t do that.
+A lot of bots and hackers like to scan websites to see if phpMyAdmin is installed, after which they may perform a brute force attack on the login. Let's make it harder for them by putting something random in place of `<str>`. Some people (i.e. younger me) tend to just put "phpMyAdmin". Don't do that.
 
 Now head over to `matthewtran.dev/<str>`, again replacing **matthewtran.dev** with your domain name, and you should see the phpMyAdmin login page like below:
 
 ![](/img/2019/phpmyadmin.webp)
 
-Try logging into the users root or phpmyadmin with the passwords you set to see if everything’s working.
+Try logging into the users root or phpmyadmin with the passwords you set to see if everything's working.
 
 Now log into the root account (or the phpmyadmin account if you grant proper permissions to it through MySQL or the root account in phpMyAdmin) because we need to create a database for WordPress.
 
 ![](/img/2019/phpmyadmin_1.webp)
 
-Click on “New”.
+Click on "New".
 
 ![](/img/2019/phpmyadmin_2.webp)
 
-Enter a name for your WordPress database, like “wpdata”, and press “Create”.
+Enter a name for your WordPress database, like "wpdata", and press "Create".
 
 ![](/img/2019/phpmyadmin_3.webp)
 
-Click on “Privileges”.
+Click on "Privileges".
 
 ![](/img/2019/phpmyadmin_4.webp)
 
-Click on “Add user account”.
+Click on "Add user account".
 
 ![](/img/2019/phpmyadmin_5.webp)
 
-Finally, enter a username for your WordPress database user account, pick localhost under “Host name:” and enter a strong password. You will provide these account details to your WordPress installation later.
+Finally, enter a username for your WordPress database user account, pick localhost under "Host name:" and enter a strong password. You will provide these account details to your WordPress installation later.
 
 ### Disabling Root Login
 
-Let’s secure phpMyAdmin further by disabling the root login.
+Let's secure phpMyAdmin further by disabling the root login.
 
 ```bash
 sudo vim /etc/phpmyadmin/conf.d/pma_secure.php
@@ -417,25 +417,25 @@ $cfg['Servers'][$i]['AllowRoot'] = false;
 
 ### HTTP Basic Authentication
 
-To prevent brute force attacks in the case of someone finding your phpMyAdmin login page, let’s add another layer of authentication before anyone even gets to that page. First you need to come up with another secure password, different from all the other ones you’ve used of course, and run it through the following when it asks:
+To prevent brute force attacks in the case of someone finding your phpMyAdmin login page, let's add another layer of authentication before anyone even gets to that page. First you need to come up with another secure password, different from all the other ones you've used of course, and run it through the following when it asks:
 
 ```bash
 openssl passwd -apr1 > pma_passwd
 ```
 
-The OpenSSL utility outputs a really long hash of your password, which we’ll send to the file pma\_passwd for ease of use. Now edit that file and make it look something like this:
+The OpenSSL utility outputs a really long hash of your password, which we'll send to the file pma\_passwd for ease of use. Now edit that file and make it look something like this:
 
 ```bash
 <username>:<hash>
 ```
 
-Replace `<username>`; with one of your choosing. `<hash>` is the hash that was already there when you opened the file. Now let’s move this to the nginx folder.
+Replace `<username>`; with one of your choosing. `<hash>` is the hash that was already there when you opened the file. Now let's move this to the nginx folder.
 
 ```bash
 sudo mv pma_passwd /etc/nginx
 ```
 
-Remember that config file from earlier in `/etc/nginx/sites-available`? Let’s edit it and add a couple lines so it looks like this:
+Remember that config file from earlier in `/etc/nginx/sites-available`? Let's edit it and add a couple lines so it looks like this:
 
 ```bash
 server {
@@ -449,7 +449,7 @@ server {
 }
 ```
 
-Now restart Nginx again (`sudo nginx -t` and `sudo systemctl restart nginx`) and try to access your phpMyAdmin screen again and you’ll see something like this:
+Now restart Nginx again (`sudo nginx -t` and `sudo systemctl restart nginx`) and try to access your phpMyAdmin screen again and you'll see something like this:
 
 ![](/img/2019/auth_basic.webp)
 
@@ -473,13 +473,13 @@ sudo rm -r /var/www/matthewtran.dev/html
 sudo mv wordpress/* /var/www/matthewtran.dev/html
 ```
 
-Now head over to your website and you should see the WordPress installation screen. It’s a pretty straightforward process. Just follow through all the instructions, taking care to give it the username and password for the account for the WordPress database from earlier. Also you’re going to create an administrator account for your website so make sure to pick a username that isn’t “admin” and a very strong password as always.
+Now head over to your website and you should see the WordPress installation screen. It's a pretty straightforward process. Just follow through all the instructions, taking care to give it the username and password for the account for the WordPress database from earlier. Also you're going to create an administrator account for your website so make sure to pick a username that isn't "admin" and a very strong password as always.
 
-Congratulations! You’ve done the basic setup of your WordPress server. Now onto fixing some of the little issues that might pop up and some recommendations.
+Congratulations! You've done the basic setup of your WordPress server. Now onto fixing some of the little issues that might pop up and some recommendations.
 
 ### Fixing File Permissions
 
-First, let’s change the group of every file to www-data.
+First, let's change the group of every file to www-data.
 
 ```bash
 sudo chown -R $USER:www-data /var/www/matthewtran.dev/html
@@ -491,7 +491,7 @@ To prevent an error about asking for FTP credentials, we need to modify `wp-conf
 define('FS_METHOD','direct');
 ```
 
-Chances are you won’t be able post or change your themes or anything because of permission errors. Let’s fix those.
+Chances are you won't be able post or change your themes or anything because of permission errors. Let's fix those.
 
 ```bash
 cd /var/www/matthewtran.dev/html
@@ -500,11 +500,11 @@ sudo find ./ -type d -exec chmod 775 {} +
 sudo chmod 660 wp-config.php
 ```
 
-This sets the proper permissions so WordPress is able to modify everything and update itself. Notice that we did `chmod 660` on wp-config.php. That file actually stores the credentials for your WordPress database in plaintext, so it’s imperative that no one except WordPress can access it. We’ll be adding a bit more security to it soon.
+This sets the proper permissions so WordPress is able to modify everything and update itself. Notice that we did `chmod 660` on wp-config.php. That file actually stores the credentials for your WordPress database in plaintext, so it's imperative that no one except WordPress can access it. We'll be adding a bit more security to it soon.
 
 ### Securing Important Files
 
-You may have noticed that anyone can get into your login page simply by typing `<domain>/wp-login.php` or `<domain>/wp-admin` (`wp-admin` actually redirects to `wp-login.php`). There are plugins like Jetpack and WordFence (which I highly recommend installing) that help secure your site against brute force attacks but let’s add another layer of security. The instructions for this are pretty much the same as when we secured phpMyAdmin.
+You may have noticed that anyone can get into your login page simply by typing `<domain>/wp-login.php` or `<domain>/wp-admin` (`wp-admin` actually redirects to `wp-login.php`). There are plugins like Jetpack and WordFence (which I highly recommend installing) that help secure your site against brute force attacks but let's add another layer of security. The instructions for this are pretty much the same as when we secured phpMyAdmin.
 
 ```bash
 openssl passwd -apr1 > wp_passwd
@@ -516,7 +516,7 @@ Like before, edit `wp_passwd` with a username.
 sudo mv wp_passwd /etc/nginx
 ```
 
-Now let’s enable authentication in the config file in /etc/nginx/sites-available. We’ll also deny access to wp-config.php outright so no one can access it.
+Now let's enable authentication in the config file in /etc/nginx/sites-available. We'll also deny access to wp-config.php outright so no one can access it.
 
 ```bash
 server {
@@ -536,15 +536,15 @@ server {
 }
 ```
 
-Now let’s restart Nginx and test it out. If you try `<domain>/wp-config.php` you should get a 403 error. If you try `<domain>/wp-login.php` you should see a place to enter a username and password just like with phpMyAdmin. Perfect!
+Now let's restart Nginx and test it out. If you try `<domain>/wp-config.php` you should get a 403 error. If you try `<domain>/wp-login.php` you should see a place to enter a username and password just like with phpMyAdmin. Perfect!
 
 ### Check Site Health
 
-Now login into your WordPress installation and go to the Site Health page under Tools. There you can see if there’s anything else that might be wrong. This tutorial pretty much covers all the problems I’ve seen while doing this whole setup on Ubuntu Server, so you should be fine. You might be missing some PHP packages like Imagick, which you should be able to install with a simple `sudo apt install php-<pkg name>`. Google is your friend here. Sometimes a good `sudo reboot` is necessary to fix any latent problems.
+Now login into your WordPress installation and go to the Site Health page under Tools. There you can see if there's anything else that might be wrong. This tutorial pretty much covers all the problems I've seen while doing this whole setup on Ubuntu Server, so you should be fine. You might be missing some PHP packages like Imagick, which you should be able to install with a simple `sudo apt install php-<pkg name>`. Google is your friend here. Sometimes a good `sudo reboot` is necessary to fix any latent problems.
 
 ### Recommended Plugins
 
-One thing to keep in mind with plugins is that you should make sure they’re always updated because of potential security vulnerabilities. Just like how you wouldn’t install a shady or very outdated app on your computer, you shouldn’t install one on WordPress. Even themes can have vulnerabilities. That being said, here’s some plugins I recommend:
+One thing to keep in mind with plugins is that you should make sure they're always updated because of potential security vulnerabilities. Just like how you wouldn't install a shady or very outdated app on your computer, you shouldn't install one on WordPress. Even themes can have vulnerabilities. That being said, here's some plugins I recommend:
 
 - Jetpack
 - Wordfence
@@ -563,29 +563,29 @@ I also use the Google Search Console to also keep track of how my websites are s
 
 ### Speed Optimization
 
-Now you may realize that when opening your website that it’s quite slow. The reason for this is that WordPress regenerates your website for every visitor. The plugin WP Super Cache fixes this problem by generating your website and storing it in a cache which then gets served to visitors. This vastly sped up my website, but I do have to press “Delete Cache” every once in awhile when my website isn’t updating properly. One big thing to keep in mind is that images are huge, so make sure to shrink them down and compress them (like by converting to JPEG). I like to keep all my pictures under 50kB if I can. For privacy reasons, make sure you remove all the meta data from pictures before uploading. I use ImageOptim when I’m using my MacBook, but I’m pretty sure a Windows equivalent exists.
+Now you may realize that when opening your website that it's quite slow. The reason for this is that WordPress regenerates your website for every visitor. The plugin WP Super Cache fixes this problem by generating your website and storing it in a cache which then gets served to visitors. This vastly sped up my website, but I do have to press "Delete Cache" every once in awhile when my website isn't updating properly. One big thing to keep in mind is that images are huge, so make sure to shrink them down and compress them (like by converting to JPEG). I like to keep all my pictures under 50kB if I can. For privacy reasons, make sure you remove all the meta data from pictures before uploading. I use ImageOptim when I'm using my MacBook, but I'm pretty sure a Windows equivalent exists.
 
-Sometimes the bottleneck for speed on your website comes from the server itself. You can use tools like `htop` and `iotop` to analyze your system under load and see where the slowdowns are. Currently, my storage system is the slowest part, which is to be expected. I’m going to definitely upgrade my server during the next big sale.
+Sometimes the bottleneck for speed on your website comes from the server itself. You can use tools like `htop` and `iotop` to analyze your system under load and see where the slowdowns are. Currently, my storage system is the slowest part, which is to be expected. I'm going to definitely upgrade my server during the next big sale.
 
 ### Security
 
-There are so many more ways to improve the security of your website, not all of which I’ve even implemented. What I’ve provided so far is a pretty good start at a secure site. There’s more to do but after this point it’s more of the little things, dealing with more permissions and what not. If you want to learn even more about securing your site, I’d recommend checking out some of the links below.
+There are so many more ways to improve the security of your website, not all of which I've even implemented. What I've provided so far is a pretty good start at a secure site. There's more to do but after this point it's more of the little things, dealing with more permissions and what not. If you want to learn even more about securing your site, I'd recommend checking out some of the links below.
 
 - <https://www.wpbeginner.com/wordpress-security/>
 - <https://bjornjohansen.no/block-access-to-php-files-with-nginx>
 - <https://lamosty.com/2015/04/14/securing-your-wordpress-site-running-on-nginx/>
 
-One thing to keep in mind is that if you’re using Jetpack or the WordPress app, you need to allow access to xmlrpc.php. It’s technically a vulnerability, but Jetpack and Wordfence protect you from it.
+One thing to keep in mind is that if you're using Jetpack or the WordPress app, you need to allow access to xmlrpc.php. It's technically a vulnerability, but Jetpack and Wordfence protect you from it.
 
 ### Backing Up Your Server
 
-There’s many backup plugins out there, but it’s good to know how to backup your WordPress installation manually just in case. Basically just copy your entire html file to a safe place. Then login to phpMyAdmin using the account you made for WordPress, click on the database, then export and download the .sql file. Don’t worry about all the errors that show up, just click ignore all.
+There's many backup plugins out there, but it's good to know how to backup your WordPress installation manually just in case. Basically just copy your entire html file to a safe place. Then login to phpMyAdmin using the account you made for WordPress, click on the database, then export and download the .sql file. Don't worry about all the errors that show up, just click ignore all.
 
 Restoring is also relatively simple, just copy over the html folder and then head to phpMyAdmin, login, make a new database, and import the .sql file.
 
 ## Conclusion
 
-Congratulations! You’ve just set up your very own WordPress server from scratch. It’s quite the journey but it’s rewarding in the end. Now go off and install themes, make posts, or really anything. WordPress is quite an impressive platform and you can do so much on it. Good luck!
+Congratulations! You've just set up your very own WordPress server from scratch. It's quite the journey but it's rewarding in the end. Now go off and install themes, make posts, or really anything. WordPress is quite an impressive platform and you can do so much on it. Good luck!
 
 ### Sources (Check these out for more details!)
 

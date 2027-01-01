@@ -14,4 +14,4 @@ Enter EE16B lab section during my 2nd semester at UC Berkeley. We used opamps pr
 ![](/img/2019/piezo-amplifier.webp)
 ![](/img/2019/clamp-overview.webp)
 
-It is a little expensive though compared to an LM358, but TI’s sample program is pretty generous to students.
+It is a little expensive though compared to an LM358, but TI's sample program is pretty generous to students.

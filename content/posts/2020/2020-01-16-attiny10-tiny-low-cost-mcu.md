@@ -10,6 +10,6 @@ A couple years ago when I was placing my first order on Digi-Key, I wondered wha
 ![](/img/2020/pcb_7.webp)
 ![](/img/2020/pcb_6.webp)
 
-The ATtiny10 uses a TPI programming interface. Not as cool as UPDI, but pretty cool nevertheless. In order to get a 3rd PWM pin, for fun I took the less conventional route of using an interrupt every time the timer overflowed to decide what to do with the 3rd pin. This way I could use the native PWM functionality of the other 2 pins. Surprisingly, I didn’t need to worry about using up too much SRAM at all because most of the code just did register operations.
+The ATtiny10 uses a TPI programming interface. Not as cool as UPDI, but pretty cool nevertheless. In order to get a 3rd PWM pin, for fun I took the less conventional route of using an interrupt every time the timer overflowed to decide what to do with the 3rd pin. This way I could use the native PWM functionality of the other 2 pins. Surprisingly, I didn't need to worry about using up too much SRAM at all because most of the code just did register operations.
 
 ![](/img/2020/attiny10.webp)

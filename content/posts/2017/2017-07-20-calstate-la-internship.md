@@ -13,7 +13,7 @@ In the interest of time, I will gloss over many of the details that went into th
 
 ## Design Requirements
 
-Before even starting to work on the robot arm, I did a bunch of research into existing robot arms on the market, looking into factors like cost, size, strength, weight, etc. One company in particular, Kinova, built a robot arm that pretty much satisfied every requirement we were going for, except it cost over $20k which was way outside our budget. Still, the specifications of their robot arms served as the basis for a couple of design goals for my robot arm. Here’s the basic requirements I laid out:
+Before even starting to work on the robot arm, I did a bunch of research into existing robot arms on the market, looking into factors like cost, size, strength, weight, etc. One company in particular, Kinova, built a robot arm that pretty much satisfied every requirement we were going for, except it cost over $20k which was way outside our budget. Still, the specifications of their robot arms served as the basis for a couple of design goals for my robot arm. Here's the basic requirements I laid out:
 
 - Cost: ~$2k
 - Weight: <3kg
@@ -31,23 +31,23 @@ For a motor, I ended up using an off the shelf hobby brushless motor. Balancing 
 
 For the gearbox, I needed high stiffness, high load, and low backlash. This necessitated something like a strain wave gearbox, but since those are quite expensive, I decided to design my own.
 
-Inspired by Haddington Dynamic’s Dexter robot arm whose sine wave encoders achieve arbitrary precision, I decided to design my own too. I originally wanted to build the Dexter arm, but back in the day not enough files were released despite it being an open source project.
+Inspired by Haddington Dynamic's Dexter robot arm whose sine wave encoders achieve arbitrary precision, I decided to design my own too. I originally wanted to build the Dexter arm, but back in the day not enough files were released despite it being an open source project.
 
 ## Making the Gearbox
 
-Based on my motor choice and the lead acid battery we were using, the gearbox needed to have a 1:900 reduction. This is quite high, even for a strain wave gearbox. Handling 20Nm in a relatively compact package was also no easy task. [Here’s](https://en.wikipedia.org/wiki/Harmonic_drive) an explanation of how strain wave gearing works.
+Based on my motor choice and the lead acid battery we were using, the gearbox needed to have a 1:900 reduction. This is quite high, even for a strain wave gearbox. Handling 20Nm in a relatively compact package was also no easy task. [Here's](https://en.wikipedia.org/wiki/Harmonic_drive) an explanation of how strain wave gearing works.
 
-In order to get output from the flexspline, the standard implementation is to use a cup attached to the flexspline. However, this results in a very thick gearbox. Doing more research, I found out about Harmonic Drive’s [pancake gears](https://www.harmonicdrive.net/products/component-sets/pancake/fr-2) which were exceptionally thin. Once I understood the design, I immediately got to trying to get it 3D printed.
+In order to get output from the flexspline, the standard implementation is to use a cup attached to the flexspline. However, this results in a very thick gearbox. Doing more research, I found out about Harmonic Drive's [pancake gears](https://www.harmonicdrive.net/products/component-sets/pancake/fr-2) which were exceptionally thin. Once I understood the design, I immediately got to trying to get it 3D printed.
 
 ![](/img/2017/csula-mini-cad.webp)
 
-I somehow didn’t get any close up pictures, but it did work perfectly. Next I moved onto making the 1:900 gearbox, which is where multiple challenges showed up, included gear tooth strength, material stiffness, and noise. I used two 1:30 stages to get the 1:900 gear ratio.
+I somehow didn't get any close up pictures, but it did work perfectly. Next I moved onto making the 1:900 gearbox, which is where multiple challenges showed up, included gear tooth strength, material stiffness, and noise. I used two 1:30 stages to get the 1:900 gear ratio.
 
 ![](/img/2017/csula-big-cad.webp)
 
-I also somehow didn’t get any close up pictures of this, but after quite a bit of testing and iteration I had a gearbox that I was satisfied with.
+I also somehow didn't get any close up pictures of this, but after quite a bit of testing and iteration I had a gearbox that I was satisfied with.
 
-To sum it up, after 6 weeks of development, I finally had a 3D printed 1:900 dual stage strain wave gearbox capable of a 20Nm load, which was something that didn’t exist yet as far as I knew.
+To sum it up, after 6 weeks of development, I finally had a 3D printed 1:900 dual stage strain wave gearbox capable of a 20Nm load, which was something that didn't exist yet as far as I knew.
 
 ## Putting the Arm Together
 
@@ -63,8 +63,8 @@ With the general purpose joint done, I got onto assembling a couple of them toge
 ![](/img/2017/csula-9.webp)
 ![](/img/2017/csula-1.webp)
 
-Before I knew it, my 8 weeks were up and I had to head back to high school. I only barely finished assembling the arm and the electronics. The code wasn’t even near completion. Still, I left behind enough documentation and files so that other students could pick up the project. In fact, over a year later I found out that they had replicated my robot arm!
+Before I knew it, my 8 weeks were up and I had to head back to high school. I only barely finished assembling the arm and the electronics. The code wasn't even near completion. Still, I left behind enough documentation and files so that other students could pick up the project. In fact, over a year later I found out that they had replicated my robot arm!
 
 ![](/img/2017/csula-repl.webp)
 
-I didn’t think my arm was particularly well designed, so I was pretty flattered that it was good enough to replicate and continue working on.
+I didn't think my arm was particularly well designed, so I was pretty flattered that it was good enough to replicate and continue working on.
