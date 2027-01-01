@@ -67,7 +67,7 @@ params:
     enable: true
     provider: utterances
     utterances:
-      repo: dragonlock2/dragonlock2.github.io
+      repo: dragonlock2/matthewtran.dev
       issueTerm: pathname
       label: comment
 services:

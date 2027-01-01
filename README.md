@@ -1,6 +1,6 @@
-# dragonlock2.github.io
+# matthewtran.dev
 
-[![Deploy Jekyll site to Pages](https://github.com/dragonlock2/dragonlock2.github.io/actions/workflows/jekyll.yml/badge.svg)](https://github.com/dragonlock2/dragonlock2.github.io/actions/workflows/jekyll.yml)
+[![Deploy Hugo site to Pages](https://github.com/dragonlock2/matthewtran.dev/actions/workflows/jekyll.yml/badge.svg)](https://github.com/dragonlock2/matthewtran.dev/actions/workflows/jekyll.yml)
 
 blog + resume
 
@@ -12,5 +12,4 @@ hugo server
 cwebp <image>.<ext> -o <image>.webp
 ```
 
-TODO change repo name
 TODO github actions
