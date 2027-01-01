@@ -19,3 +19,4 @@ Themes are downloaded by cloning with `--depth=1` and deleting the `.git` folder
     - Modify `general.scss` to disable link hover transition
     - Modify `compact.html` and `details.html` to fix warning
     - Add `pdf.html` shortcode.
+    - Modify `footer.html` to remove since year
