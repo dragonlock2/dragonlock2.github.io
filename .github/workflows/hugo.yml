@@ -1,49 +1,47 @@
-name: Deploy Jekyll site to Pages
-
+# pages boilerplate
+name: Deploy Hugo site to Pages
 on:
   push:
     branches: ["main"]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      # build Hugo
+      - run: sudo snap install hugo
+      - run: hugo build --gc --minify
+      # build Latex on change
       - uses: dorny/paths-filter@v4
         id: changes
         with:
           filters: |
             resume:
-              - 'assets/tex/*'
-      - uses: actions/configure-pages@v6
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.4'
-          bundler-cache: true
-      - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
-        env:
-          JEKYLL_ENV: production
+              - 'resume/*'
       - if: steps.changes.outputs.resume == 'true'
         uses: xu-cheng/latex-action@v4
         with:
-          root_file: assets/tex/resume.tex
+          root_file: resume/resume.tex
         env:
-          TEXINPUTS: "assets/tex//:"
+          TEXINPUTS: "resume//:"
       - if: steps.changes.outputs.resume != 'true'
-        run: wget -O resume.pdf https://matthewtran.dev/assets/pdf/resume.pdf
-      - run: mkdir -p _site/assets/pdf && cp resume.pdf _site/assets/pdf/resume.pdf
+        run: wget -O resume.pdf https://matthewtran.dev/pdf/resume.pdf
+      - run: cp resume.pdf public/pdf/resume.pdf
+      # upload artifacts
       - uses: actions/upload-pages-artifact@v5
-
+        with:
+          include-hidden-files: false
+          path: ./public
   deploy:
     runs-on: ubuntu-latest
     needs: build
